@@ -1869,7 +1869,8 @@ function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function show(c='All'){
  const visibleItems=items.filter(x=>document.body.dataset.page!=='customer' || x[7]!=='draft');
  const filtered=visibleItems.filter(x=>c==='All'||x[1]===c);
-
+document.getElementById('customerBack').style.display =
+   document.body.dataset.page === 'customer' ? 'block' : 'none';
  document.getElementById('products').innerHTML=filtered.map(x=>{
    const id=String(x[5]||'').replace(/'/g,'');
    return `<article class="card">
