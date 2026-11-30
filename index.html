@@ -2159,10 +2159,71 @@ function renderAdminProducts(){
    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--gold)">
      <span><b>${safeText(x[0])}</b> · ${safeText(x[2])}<br><small>${draft?'DRAFT — customers cannot see this':'PUBLISHED — visible on customer page'}</small></span>
      <span style="display:flex;gap:7px;flex-wrap:wrap">
+       <button type="button" onclick="editProduct('${id}')">Edit</button>
+       <button type="button" onclick="changeProductPhoto('${id}')">Change Photo</button>
        <button type="button" onclick="togglePublish('${id}')">${draft?'Publish':'Unpublish'}</button>
        <button type="button" onclick="deleteProduct('${id}')">Delete</button>
      </span></div>`;
  }).join('');
+}
+
+
+function editProduct(id){
+ const product=items.find(x=>String(x[5]||'')===String(id));
+ if(!product)return;
+ const name=prompt('Dress name:',product[0]||'');
+ if(name===null)return;
+ const category=prompt('Category:',product[1]||'');
+ if(category===null)return;
+ const price=prompt('Price:',product[2]||'');
+ if(price===null)return;
+ const details=prompt('Size / Details:',product[4]||'');
+ if(details===null)return;
+ product[0]=name.trim()||product[0];
+ product[1]=category.trim()||product[1];
+ product[2]=price.trim();
+ product[4]=details.trim();
+ saveItems();
+ show();
+ alert('Product details updated successfully.');
+}
+
+function changeProductPhoto(id){
+ const product=items.find(x=>String(x[5]||'')===String(id));
+ if(!product)return;
+ if(!confirm('Choose new photos for this dress? This will replace its current photos.'))return;
+ const picker=document.createElement('input');
+ picker.type='file';
+ picker.accept='image/*';
+ picker.multiple=true;
+ picker.onchange=()=>{
+   const files=Array.from(picker.files||[]);
+   if(!files.length)return;
+   if(files.length>6){alert('Please select up to 6 photos.');return;}
+   if(files.some(file=>!file.type.startsWith('image/'))){alert('Please choose image files only.');return;}
+   if(files.reduce((sum,file)=>sum+file.size,0)>2500000){alert('Please choose photos with a combined size under 2.5 MB.');return;}
+   Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+     const reader=new FileReader();
+     reader.onload=()=>resolve(reader.result);
+     reader.onerror=reject;
+     reader.readAsDataURL(file);
+   }))).then(photos=>{
+     const previousMain=product[3];
+     const previousExtras=product[6];
+     product[3]=photos[0];
+     product[6]=photos.slice(1);
+     try{
+       localStorage.setItem('serahProducts',JSON.stringify(items));
+       show();
+       alert('New photos updated. Customer page and Admin page will now show the new photos.');
+     }catch(error){
+       product[3]=previousMain;
+       product[6]=previousExtras;
+       alert('Could not save these photos. Please choose smaller images and try again.');
+     }
+   }).catch(()=>alert('Could not read the selected photos. Please try again.'));
+ };
+ picker.click();
 }
 
 function togglePublish(id){
