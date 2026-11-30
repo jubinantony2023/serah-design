@@ -2136,6 +2136,22 @@ document.getElementById('customerBack').style.display =
 function renderAdminProducts(){
  const box=document.getElementById('adminProductList');
  if(!box)return;
+   const total=items.length;
+ const drafts=items.filter(x=>x[7]==='draft').length;
+ const published=total-drafts;
+
+ box.innerHTML=`
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+   <div style="background:#fff0e5;padding:15px;border-radius:12px;text-align:center">
+     <b>Total Dresses</b><h2>${total}</h2>
+   </div>
+   <div style="background:#e8f5e9;padding:15px;border-radius:12px;text-align:center">
+     <b>Published</b><h2>${published}</h2>
+   </div>
+   <div style="background:#fce4ec;padding:15px;border-radius:12px;text-align:center">
+     <b>Draft</b><h2>${drafts}</h2>
+   </div>
+ </div>`;
  if(!items.length){box.innerHTML='<p>No dresses added yet.</p>';return;}
  box.innerHTML=items.map(x=>{
    const draft=x[7]==='draft';
