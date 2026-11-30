@@ -234,7 +234,27 @@ body[data-page="admin"] .admin-tools button {
   border: 1px solid #c39a52;
   color: #5a1830;
 }
+/* ADMIN TEXT VISIBILITY FIX */
 
+body[data-page="admin"] #manage {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage p,
+body[data-page="admin"] #manage label,
+body[data-page="admin"] #manage b,
+body[data-page="admin"] #manage .admin-note {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage input,
+body[data-page="admin"] #manage select {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage input::placeholder {
+  color: #806b70 !important;
+}
 .product-gallery-main{width:100%;max-height:55vh;object-fit:contain;border-radius:10px;background:var(--soft)}
 .product-thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 4px}
 .product-thumb{flex:0 0 76px;width:76px;height:88px;padding:3px;border:2px solid transparent;border-radius:9px;background:var(--soft);cursor:pointer}
