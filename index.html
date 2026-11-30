@@ -2023,6 +2023,13 @@ body[data-page="customer"] #products .card > img {
 <button type="submit">＋ Add Dress</button>
 </form>
 <div id="photoPreview" class="admin-preview" style="display:none;max-height:none;gap:8px;flex-wrap:wrap"></div>
+  <h3 style="margin-top:24px;color:var(--accent)">WEBSITE LOGO</h3>
+<div style="padding:15px;border:1px solid var(--gold);border-radius:12px">
+  <img id="adminLogoPreview" src="serah_design_logo%20(1).png"
+       style="width:160px;height:100px;object-fit:contain;display:block;margin-bottom:12px">
+  <input type="file" id="logoUpload" accept="image/*">
+  <button type="button" onclick="saveWebsiteLogo()">Save Logo</button>
+</div>
 <h3 style="margin-top:24px;color:var(--accent)">PRODUCT PUBLISHING</h3>
 <div id="adminProductList" class="admin-note" aria-live="polite"></div>
 <div class="admin-tools">
@@ -2132,7 +2139,53 @@ document.getElementById('customerBack').style.display =
 
  renderAdminProducts();
 }
+function saveWebsiteLogo(){
+  const fileInput = document.getElementById('logoUpload');
+  const file = fileInput.files[0];
 
+  if(!file){
+    alert('Please select a logo image first.');
+    return;
+  }
+
+  if(!file.type.startsWith('image/')){
+    alert('Please select an image file.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    try{
+      localStorage.setItem('serahWebsiteLogo', e.target.result);
+
+      document.querySelectorAll('.logo').forEach(img => {
+        img.src = e.target.result;
+      });
+
+      document.getElementById('adminLogoPreview').src = e.target.result;
+
+      alert('Logo saved successfully!');
+    }catch(error){
+      alert('Logo file is too large. Please choose a smaller image.');
+    }
+  };
+
+  reader.readAsDataURL(file);
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  const savedLogo = localStorage.getItem('serahWebsiteLogo');
+
+  if(savedLogo){
+    document.querySelectorAll('.logo').forEach(img => {
+      img.src = savedLogo;
+    });
+
+    const preview = document.getElementById('adminLogoPreview');
+    if(preview) preview.src = savedLogo;
+  }
+});
 function renderAdminProducts(){
  const box=document.getElementById('adminProductList');
  if(!box)return;
