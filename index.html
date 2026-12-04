@@ -2634,7 +2634,13 @@ let items=defaultItems.slice();
 try{const saved=localStorage.getItem('serahProducts');if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))items=parsed;}}catch(e){}
 function saveItems(){try{localStorage.setItem('serahProducts',JSON.stringify(items));}catch(e){alert('Storage is full. Please use smaller photos.');}}
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function show(c='All'){
+    function formatPrice(value){
+  const amount = Number(String(value).replace(/,/g,''));
+  return Number.isFinite(amount)
+    ? amount.toLocaleString('en-IN')
+    : safeText(value);
+}
+function show(c='All')
  const visibleItems=items.filter(x=>document.body.dataset.page!=='customer' || x[7]!=='draft');
  const filtered=visibleItems.filter(x=>c==='All'||x[1]===c);
 document.getElementById('customerBack').style.display =
