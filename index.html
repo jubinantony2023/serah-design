@@ -1667,7 +1667,9 @@ body[data-page="customer"] .card .small {
 
 body[data-page="customer"] .card {
   border-radius: 18px !important;
-  body[data-page="customer"] nav {
+}
+
+body[data-page="customer"] nav {
   display: flex !important;
   justify-content: center;
   align-items: center;
@@ -1905,6 +1907,125 @@ header::after {
     #D4AF37 50%,
     transparent 100%
   );
+}
+    /* =====================================
+   SERAH DESIGN - LUXURY CUSTOMER PAGE
+===================================== */
+
+body[data-page="customer"] {
+  background: #fffaf5 !important;
+  color: #563342 !important;
+}
+
+body[data-page="customer"] #shop {
+  background: linear-gradient(180deg, #fffaf5, #f9e9e8) !important;
+  padding: 28px 4% 50px !important;
+  min-height: 100vh;
+}
+
+body[data-page="customer"] #shop h2 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: clamp(27px, 4vw, 38px) !important;
+  text-align: center !important;
+  letter-spacing: 2px;
+  margin: 28px 0 !important;
+}
+
+body[data-page="customer"] #products {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 1400px;
+  margin: 25px auto !important;
+}
+
+body[data-page="customer"] #products .card {
+  background: #fff !important;
+  border: 1px solid #ead4d5 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 0 5px 18px rgba(86, 51, 66, .09) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body[data-page="customer"] #products .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(86, 51, 66, .15) !important;
+}
+
+body[data-page="customer"] #products .card > img {
+  width: 100% !important;
+  height: 270px !important;
+  object-fit: contain !important;
+  background: #fff8f7 !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+}
+
+body[data-page="customer"] #products .card .info {
+  background: #fff !important;
+  color: #563342 !important;
+  padding: 15px !important;
+  min-height: 185px !important;
+  text-align: center !important;
+}
+
+body[data-page="customer"] #products .card .info h3 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: 17px !important;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #9a5268 !important;
+  font-size: 21px !important;
+  font-weight: bold !important;
+}
+
+body[data-page="customer"] #products .card .order {
+  background: linear-gradient(135deg, #754255, #a9687c) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 11px 22px !important;
+}
+
+body[data-page="customer"] #products .card .order:hover {
+  background: #563342 !important;
+}
+
+body[data-page="customer"] #shop button {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  body[data-page="customer"] #shop {
+    padding: 20px 12px 35px !important;
+  }
+
+  body[data-page="customer"] #products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  body[data-page="customer"] #products .card > img {
+    height: 205px !important;
+  }
+
+  body[data-page="customer"] #products .card .info {
+    padding: 10px !important;
+    min-height: 170px !important;
+  }
+
+  body[data-page="customer"] #products .card .info h3 {
+    font-size: 14px !important;
+  }
+
+  body[data-page="customer"] #products .card .price {
+    font-size: 18px !important;
+  }
 }
 </style>
 <script>
