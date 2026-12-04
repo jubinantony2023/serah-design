@@ -2754,31 +2754,66 @@ function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
     
     
 function show(c='All'){
- const visibleItems=items.filter(x=>document.body.dataset.page!=='customer' || x[7]!=='draft');
- const filtered=visibleItems.filter(x=>c==='All'||x[1]===c);
-const backButton = document.getElementById('customerBack');
-if(backButton){
-  backButton.style.display =
-    document.body.dataset.page === 'customer' ? 'block' : 'none';
-}
- document.getElementById('products').innerHTML=filtered.map(x=>{
-   const id=String(x[5]||'').replace(/'/g,'');
-   return `<article class="card">
-     <img src="${x[3]}" alt="${safeText(x[0])}"
-       style="width:100%;height:280px;object-fit:cover;cursor:pointer"
-       onclick="openProduct('${id}')">
-     <div class="info">
-       <b>${safeText(x[0])}</b>
-       <div class="small">${safeText(x[1])}</div><p class="price">${formatPrice(x[2])}</p>
-       <div class="small">${safeText(x[4]||'Please confirm size availability on WhatsApp')}</div>
-       <a class="order" target="_blank" rel="noopener"
-         href="https://wa.me/919633332292?text=${encodeURIComponent('Hi, I am interested in '+x[0])}">Order on WhatsApp</a>
-       <button class="delete-product" onclick="deleteProduct('${id}')">Delete</button>
-     </div>
-   </article>`;
- }).join('') || '<p style="text-align:center">No published dresses yet.</p>';
+  const visibleItems = items.filter(x =>
+    document.body.dataset.page !== 'customer' || x[7] !== 'draft'
+  );
 
- renderAdminProducts();
+  const filtered = visibleItems.filter(x =>
+    c === 'All' || x[1] === c
+  );
+
+  const backButton = document.getElementById('customerBack');
+
+  if(backButton){
+    backButton.style.display =
+      document.body.dataset.page === 'customer' ? 'block' : 'none';
+  }
+
+  document.getElementById('products').innerHTML = filtered.map(x => {
+
+    const id = String(x[5] || '').replace(/'/g, '');
+    const name = safeText(x[0]);
+    const code = safeText(x[8] || 'Code pending');
+    const message = 'Hi SERAH DESIGN! I would like to see more photos of this dress. Product Code: ' + (x[8] || 'Not assigned') + '. Dress: ' + x[0];
+    const orderMessage = 'Hi SERAH DESIGN! I would like to order this dress. Product Code: ' + (x[8] || 'Not assigned') + '. Dress: ' + x[0];
+
+    return `<article class="card">
+      <img src="${x[3]}" alt="${name}"
+        style="width:100%;height:280px;object-fit:cover;cursor:pointer"
+        onclick="openProduct('${id}')">
+
+      <div class="info">
+        <b>${name}</b>
+
+        <div class="small">${safeText(x[1])}</div>
+
+        <p class="price">${formatPrice(x[2])}</p>
+
+        <div class="small">
+          Product Code: <b>${code}</b>
+        </div>
+
+        <div class="small">
+          ${safeText(x[4] || 'Please confirm size availability on WhatsApp')}
+        </div>
+
+        <a class="order" target="_blank" rel="noopener"
+          href="https://wa.me/919633332292?text=${encodeURIComponent(message)}">
+          MORE PHOTOS ON WHATSAPP
+        </a>
+
+        <a class="order" target="_blank" rel="noopener"
+          href="https://wa.me/919633332292?text=${encodeURIComponent(orderMessage)}">
+          ORDER ON WHATSAPP
+        </a>
+
+        <button class="delete-product"
+          onclick="deleteProduct('${id}')">Delete</button>
+      </div>
+    </article>`;
+  }).join('') || '<p style="text-align:center">No published dresses yet.</p>';
+
+  renderAdminProducts();
 }
 function saveWebsiteLogo(){
   const fileInput = document.getElementById('logoUpload');
