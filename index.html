@@ -2642,7 +2642,7 @@ body[data-page="customer"] #products .card .price {
 <button type="button" id="ownerLogout" class="admin-tools">Logout</button>
 </div>
 <p style="text-align:center">Add your dress photo, name, category, price and size.</p>
-<form id="addProductForm" class="admin-form">
+<form id="" class="admin-form">
 <input id="dressName" type="text" placeholder="Dress name" required>
 <select id="dressCategory" required>
 <option value="">Choose category</option><option>Abaya</option><option>Kurti & Tops</option><option>Nighty</option><option>Coordinate Sets</option><option>New Arrivals</option>
@@ -2996,20 +2996,56 @@ function openProduct(id){
   modal.classList.add('open');
   document.body.style.overflow='hidden';
 }
-document.getElementById('addProductForm').addEventListener('submit',function(e){
- e.preventDefault();
- const selected=Array.from(document.getElementById('dressPhoto').files||[]);
- if(!selected.length)return;
- if(selected.length>6){alert('Please select up to 6 photos for one dress.');return;}
- if(selected.reduce((sum,f)=>sum+f.size,0)>2500000){alert('Please choose photos with a combined size under 2.5 MB.');return;}
- Promise.all(selected.map(file=>new Promise((resolve,reject)=>{
-   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
- }))).then(photos=>{
-   const id=String(Date.now())+Math.random().toString(16).slice(2,6);
-   items.unshift([document.getElementById('dressName').value.trim(),document.getElementById('dressCategory').value,document.getElementById('dressPrice').value.trim(),photos[0],document.getElementById('dressSize').value.trim()||'Please confirm size availability on WhatsApp',id,photos.slice(1),'draft']);
-   try{saveItems();show();this.reset();document.getElementById('photoPreview').style.display='none';document.getElementById('photoPreview').innerHTML='';alert('Dress saved as DRAFT. Use Publish in the product list when you are ready.');}
-   catch(error){alert('Could not save these photos. Please use smaller images and try again.');}
- }).catch(()=>alert('Could not read one of the selected photos. Please try again.'));
+document.getElementById('addProductForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const file = document.getElementById('dressPhoto').files[0];
+  if (!file) {
+    alert('Please select one dress poster.');
+    return;
+  }
+
+  if (file.size > 2500000) {
+    alert('Please choose a photo under 2.5 MB.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const nextNumber = items.reduce((max, item) => {
+      const match = String(item[8] || '').match(/^SD(\d+)$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0) + 1;
+
+    const productCode = 'SD' + String(nextNumber).padStart(3, '0');
+
+    items.unshift([
+      document.getElementById('dressName').value.trim(),
+      document.getElementById('dressCategory').value,
+      document.getElementById('dressPrice').value.trim(),
+      reader.result,
+      document.getElementById('dressSize').value.trim() || 'Please confirm size availability on WhatsApp',
+      String(Date.now()),
+      [],
+      'draft',
+      productCode
+    ]);
+
+    saveItems();
+    show();
+    this.reset();
+
+    const preview = document.getElementById('photoPreview');
+    preview.style.display = 'none';
+    preview.innerHTML = '';
+
+    alert('Dress saved as DRAFT. Product Code: ' + productCode);
+  };
+
+  reader.onerror = () => alert('Could not read the selected photo.');
+
+  reader.readAsDataURL(file);
 });
 document.getElementById('exportProducts').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
