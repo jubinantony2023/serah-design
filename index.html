@@ -2962,33 +2962,9 @@ function togglePublish(id){
  saveItems();show();
 }
 function openProduct(id){
-  const product=items.find(x=>String(x[5]||'')===String(id));
-  if(!product)return;
-
-  const photos=[product[3],...(Array.isArray(product[6])?product[6]:[])].filter(Boolean);
-  const modal=document.getElementById('productModal');
-  const main=document.getElementById('productModalImage');
-  const thumbs=document.getElementById('productModalThumbs');
-
-  if(!modal||!main||!thumbs||!photos.length)return;
-
-  document.getElementById('productModalName').textContent=product[0]||'Dress';
-  document.getElementById('productModalCategory').textContent=product[1]||'';
-  document.getElementById('productModalPrice').textContent='₹'+formatPrice(product[2]);
-  document.getElementById('productModalSize').textContent='Size: '+(product[4]||'Please confirm size availability on WhatsApp');
-  document.getElementById('productModalOrder').href='https://wa.me/919633332292?text='+encodeURIComponent('Hi, I am interested in '+product[0]);
-
-  let currentIndex=0;
-
-  function showPhoto(index){
-    currentIndex=(index+photos.length)%photos.length;
-    main.src=photos[currentIndex];
-    main.alt=(product[0]||'Dress')+' photo '+(currentIndex+1);
-
-    thumbs.querySelectorAll('.product-thumb').forEach((b,i)=>{
-      b.classList.toggle('active',i===currentIndex);
-    });
-  }
+  // Customer page-il poster click cheythal gallery open aakilla.
+  return;
+}
 
   thumbs.innerHTML='';
 
