@@ -2926,36 +2926,27 @@ function togglePublish(id){
  product[7]=product[7]==='draft'?'published':'draft';
  saveItems();show();
 }
-
 function openProduct(id){
-
   const product=items.find(x=>String(x[5]||'')===String(id));
   if(!product)return;
 
   const photos=[product[3],...(Array.isArray(product[6])?product[6]:[])].filter(Boolean);
-
   const modal=document.getElementById('productModal');
   const main=document.getElementById('productModalImage');
   const thumbs=document.getElementById('productModalThumbs');
 
-  if(!modal || !main || !thumbs || !photos.length)return;
+  if(!modal||!main||!thumbs||!photos.length)return;
 
-  // PRODUCT DETAILS
-  document.getElementById('productModalName').textContent=product[0]||'';
+  document.getElementById('productModalName').textContent=product[0]||'Dress';
   document.getElementById('productModalCategory').textContent=product[1]||'';
   document.getElementById('productModalPrice').textContent='₹'+formatPrice(product[2]);
-  document.getElementById('productModalSize').textContent=product[4]||'Please confirm size availability on WhatsApp';
-
-  document.getElementById('productModalOrder').href=
-    'https://wa.me/919633332292?text='+encodeURIComponent('Hi, I am interested in '+product[0]);
+  document.getElementById('productModalSize').textContent='Size: '+(product[4]||'Please confirm size availability on WhatsApp');
+  document.getElementById('productModalOrder').href='https://wa.me/919633332292?text='+encodeURIComponent('Hi, I am interested in '+product[0]);
 
   let currentIndex=0;
 
-  // SHOW PHOTO
   function showPhoto(index){
-
     currentIndex=(index+photos.length)%photos.length;
-
     main.src=photos[currentIndex];
     main.alt=(product[0]||'Dress')+' photo '+(currentIndex+1);
 
@@ -2964,11 +2955,9 @@ function openProduct(id){
     });
   }
 
-  // THUMBNAILS
   thumbs.innerHTML='';
 
   photos.forEach((src,index)=>{
-
     const button=document.createElement('button');
     button.type='button';
     button.className='product-thumb';
@@ -2978,13 +2967,12 @@ function openProduct(id){
     image.alt='Dress photo '+(index+1);
 
     button.appendChild(image);
-
     button.onclick=()=>showPhoto(index);
-
     thumbs.appendChild(button);
   });
 
-  // PREVIOUS / NEXT
+  thumbs.style.display=photos.length>1?'flex':'none';
+
   let navigation=document.getElementById('productPhotoNavigation');
 
   if(!navigation){
@@ -2999,106 +2987,15 @@ function openProduct(id){
     <button type="button" id="productPhotoNext">Next ❯</button>
   `;
 
-  document.getElementById('productPhotoPrev').onclick=()=>{
-    showPhoto(currentIndex-1);
-  };
-
-  document.getElementById('productPhotoNext').onclick=()=>{
-    showPhoto(currentIndex+1);
-  };
-
   navigation.style.display=photos.length>1?'flex':'none';
 
-  // OPEN GALLERY
+  document.getElementById('productPhotoPrev').onclick=()=>showPhoto(currentIndex-1);
+  document.getElementById('productPhotoNext').onclick=()=>showPhoto(currentIndex+1);
+
   showPhoto(0);
   modal.classList.add('open');
   document.body.style.overflow='hidden';
 }
-  // THUMBNAILS
-  thumbs.innerHTML='';
-
-  photos.forEach((src,index)=>{
-
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='product-thumb'+(index===0?' active':'');
-
-    const image=document.createElement('img');
-    image.src=src;
-    image.alt=(product[0]||'Dress')+' photo '+(index+1);
-
-    button.appendChild(image);
-
-    button.addEventListener('click',()=>{
-      showPhoto(index);
-    });
-
-    thumbs.appendChild(button);
-  });
-
-  // PREVIOUS / NEXT BUTTONS
-  let navigation=document.getElementById('productPhotoNavigation');
-
-  if(!navigation){
-    navigation=document.createElement('div');
-    navigation.id='productPhotoNavigation';
-    navigation.className='product-photo-navigation';
-
-    main.insertAdjacentElement('afterend',navigation);
-  }
-
-  navigation.innerHTML=`
-    <button type="button" id="productPhotoPrev">❮ Previous</button>
-    <button type="button" id="productPhotoNext">Next ❯</button>
-  `;
-
-  document.getElementById('productPhotoPrev').onclick=()=>{
-    showPhoto(currentIndex-1);
-  };
-
-  document.getElementById('productPhotoNext').onclick=()=>{
-    showPhoto(currentIndex+1);
-  };
-
-  navigation.style.display=photos.length>1?'flex':'none';
-
-  showPhoto(0);
-}
-  
- thumbs.style.display=photos.length>1?'flex':'none';
- document.getElementById('productModalName').textContent=product[0]||'Dress';
- document.getElementById('productModalCategory').textContent=product[1]||'';
- document.getElementById('productModalPrice').textContent=product[2]||'';
- document.getElementById('productModalSize').textContent='Size: '+(product[4]||'Please confirm size availability on WhatsApp');
- document.getElementById('productModalOrder').href='https://wa.me/919633332292?text='+encodeURIComponent('Hi, I am interested in '+(product[0]||'this dress'));
- document.getElementById('productModal').classList.add('open');
- document.body.style.overflow='hidden';
-}
-function closeProduct(){
- document.getElementById('productModal').classList.remove('open');
- document.body.style.overflow='';
-}
-  
-document.addEventListener('keydown',function(event){if(event.key==='Escape')closeProduct();});
-
-    
-function filter(c){show(c)}
-function deleteProduct(id){if(!confirm('Delete this dress from this device?'))return;items=items.filter(x=>String(x[5])!==String(id));saveItems();show();}
-document.getElementById('dressPhoto').addEventListener('change',function(){
- const files=Array.from(this.files||[]);
- const p=document.getElementById('photoPreview');
- p.innerHTML='';
- if(!files.length){p.style.display='none';return;}
- if(files.length>6){alert('Please select up to 6 photos for one dress.');this.value='';p.style.display='none';return;}
- if(files.some(f=>!f.type.startsWith('image/'))){alert('Please choose image files only.');this.value='';p.style.display='none';return;}
- if(files.reduce((sum,f)=>sum+f.size,0)>2500000){alert('Please choose photos with a combined size under 2.5 MB.');this.value='';p.style.display='none';return;}
- p.style.display='flex';
- files.forEach(file=>{
-   const reader=new FileReader();
-   reader.onload=()=>{const img=document.createElement('img');img.src=reader.result;img.alt='Selected dress preview';img.style.cssText='width:90px;height:110px;object-fit:cover;border-radius:8px';p.appendChild(img);};
-   reader.readAsDataURL(file);
- });
-});
 document.getElementById('addProductForm').addEventListener('submit',function(e){
  e.preventDefault();
  const selected=Array.from(document.getElementById('dressPhoto').files||[]);
