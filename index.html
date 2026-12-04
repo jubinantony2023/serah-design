@@ -2240,6 +2240,17 @@ body[data-page="customer"] #products .card .order:hover {
     font-size: 12px !important;
   }
 }
+    /* SERAH DESIGN - RUPEE SYMBOL */
+
+body[data-page="customer"] #products .card .price::before {
+  content: "₹";
+  margin-right: 2px;
+}
+
+body[data-page="customer"] #productModalPrice::before {
+  content: "₹";
+  margin-right: 2px;
+}
 </style>
 <script>
 /* Preserve Netlify's recovery token before the Identity widget initializes. */
