@@ -2147,6 +2147,99 @@ body[data-page="customer"] .customer-hero button {
   color: #572337 !important;
   background: #f2d58a !important;
 }
+    /* SERAH DESIGN - PREMIUM PRODUCT CARDS */
+
+body[data-page="customer"] #products {
+  align-items: stretch !important;
+}
+
+body[data-page="customer"] #products .card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  border: 1px solid #ead2d5 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: 0 7px 20px rgba(87,35,55,.10) !important;
+}
+
+body[data-page="customer"] #products .card > img {
+  width: 100% !important;
+  height: 285px !important;
+  object-fit: contain !important;
+  background: #fff8f7 !important;
+  padding: 8px !important;
+  transition: transform .35s ease;
+}
+
+body[data-page="customer"] #products .card:hover > img {
+  transform: scale(1.03);
+}
+
+body[data-page="customer"] #products .card .info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 16px 12px !important;
+  text-align: center !important;
+  min-height: 190px !important;
+}
+
+body[data-page="customer"] #products .card .info h3 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  min-height: 48px !important;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #a05b70 !important;
+  font-size: 22px !important;
+  font-weight: bold !important;
+  margin: 10px 0 !important;
+}
+
+body[data-page="customer"] #products .card .order {
+  display: inline-block !important;
+  margin: auto auto 5px !important;
+  padding: 12px 22px !important;
+  background: linear-gradient(135deg,#633447,#a9687c) !important;
+  color: #ffffff !important;
+  border-radius: 30px !important;
+  font-weight: bold !important;
+  text-decoration: none !important;
+  border: none !important;
+}
+
+body[data-page="customer"] #products .card .order:hover {
+  background: #44202f !important;
+}
+
+@media(max-width:600px) {
+  body[data-page="customer"] #products .card > img {
+    height: 210px !important;
+  }
+
+  body[data-page="customer"] #products .card .info {
+    padding: 11px 7px !important;
+    min-height: 175px !important;
+  }
+
+  body[data-page="customer"] #products .card .info h3 {
+    font-size: 14px !important;
+  }
+
+  body[data-page="customer"] #products .card .price {
+    font-size: 19px !important;
+  }
+
+  body[data-page="customer"] #products .card .order {
+    padding: 10px 13px !important;
+    font-size: 12px !important;
+  }
+}
 </style>
 <script>
 /* Preserve Netlify's recovery token before the Identity widget initializes. */
