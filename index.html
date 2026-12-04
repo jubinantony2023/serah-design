@@ -2640,7 +2640,9 @@ function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
     ? amount.toLocaleString('en-IN')
     : safeText(value);
 }
-function show(c='All')
+    
+    
+function show(c='All'){
  const visibleItems=items.filter(x=>document.body.dataset.page!=='customer' || x[7]!=='draft');
  const filtered=visibleItems.filter(x=>c==='All'||x[1]===c);
 document.getElementById('customerBack').style.display =
@@ -2653,8 +2655,7 @@ document.getElementById('customerBack').style.display =
        onclick="openProduct('${id}')">
      <div class="info">
        <b>${safeText(x[0])}</b>
-       <div class="small">${safeText(x[1])}</div>
-       <p class="price">${safeText(x[2])}</p>
+       <div class="small">${safeText(x[1])}</div><p class="price">${formatPrice(x[2])}</p>
        <div class="small">${safeText(x[4]||'Please confirm size availability on WhatsApp')}</div>
        <a class="order" target="_blank" rel="noopener"
          href="https://wa.me/919633332292?text=${encodeURIComponent('Hi, I am interested in '+x[0])}">Order on WhatsApp</a>
