@@ -2934,15 +2934,26 @@ function openProduct(id){
 
   const photos=[product[3],...(Array.isArray(product[6])?product[6]:[])].filter(Boolean);
 
+  const modal=document.getElementById('productModal');
   const main=document.getElementById('productModalImage');
   const thumbs=document.getElementById('productModalThumbs');
 
-  if(!main || !thumbs || !photos.length)return;
+  if(!modal || !main || !thumbs || !photos.length)return;
+
+  // PRODUCT DETAILS
+  document.getElementById('productModalName').textContent=product[0]||'';
+  document.getElementById('productModalCategory').textContent=product[1]||'';
+  document.getElementById('productModalPrice').textContent='₹'+formatPrice(product[2]);
+  document.getElementById('productModalSize').textContent=product[4]||'Please confirm size availability on WhatsApp';
+
+  document.getElementById('productModalOrder').href=
+    'https://wa.me/919633332292?text='+encodeURIComponent('Hi, I am interested in '+product[0]);
 
   let currentIndex=0;
 
-  // MAIN PHOTO
+  // SHOW PHOTO
   function showPhoto(index){
+
     currentIndex=(index+photos.length)%photos.length;
 
     main.src=photos[currentIndex];
@@ -2953,6 +2964,56 @@ function openProduct(id){
     });
   }
 
+  // THUMBNAILS
+  thumbs.innerHTML='';
+
+  photos.forEach((src,index)=>{
+
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='product-thumb';
+
+    const image=document.createElement('img');
+    image.src=src;
+    image.alt='Dress photo '+(index+1);
+
+    button.appendChild(image);
+
+    button.onclick=()=>showPhoto(index);
+
+    thumbs.appendChild(button);
+  });
+
+  // PREVIOUS / NEXT
+  let navigation=document.getElementById('productPhotoNavigation');
+
+  if(!navigation){
+    navigation=document.createElement('div');
+    navigation.id='productPhotoNavigation';
+    navigation.className='product-photo-navigation';
+    main.insertAdjacentElement('afterend',navigation);
+  }
+
+  navigation.innerHTML=`
+    <button type="button" id="productPhotoPrev">❮ Previous</button>
+    <button type="button" id="productPhotoNext">Next ❯</button>
+  `;
+
+  document.getElementById('productPhotoPrev').onclick=()=>{
+    showPhoto(currentIndex-1);
+  };
+
+  document.getElementById('productPhotoNext').onclick=()=>{
+    showPhoto(currentIndex+1);
+  };
+
+  navigation.style.display=photos.length>1?'flex':'none';
+
+  // OPEN GALLERY
+  showPhoto(0);
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
   // THUMBNAILS
   thumbs.innerHTML='';
 
