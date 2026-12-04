@@ -2962,26 +2962,8 @@ function togglePublish(id){
  saveItems();show();
 }
 function openProduct(id){
-  // Customer page-il poster click cheythal gallery open aakilla.
   return;
 }
-
-  thumbs.innerHTML='';
-
-  photos.forEach((src,index)=>{
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='product-thumb';
-
-    const image=document.createElement('img');
-    image.src=src;
-    image.alt='Dress photo '+(index+1);
-
-    button.appendChild(image);
-    button.onclick=()=>showPhoto(index);
-    thumbs.appendChild(button);
-  });
-
   thumbs.style.display=photos.length>1?'flex':'none';
 
   let navigation=document.getElementById('productPhotoNavigation');
