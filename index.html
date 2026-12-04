@@ -60,38 +60,57 @@ body[data-page="home"] .home-photo-small {
   display: flex;
 }
 
+/* SERAH DESIGN - LUXURY PRODUCT GALLERY */
+
 .product-modal-box {
-  background: white;
+  background: linear-gradient(145deg, #fffaf5, #f9e8ed) !important;
   width: 100%;
   max-width: 550px;
   padding: 20px;
-  border-radius: 18px;
+  border: 1px solid #e8c6d1;
+  border-radius: 24px !important;
   text-align: center;
   position: relative;
+  box-shadow: 0 15px 45px rgba(65, 25, 42, 0.25);
 }
 
 #productModalImage {
   width: 100%;
   max-height: 65vh;
   object-fit: contain;
+  border-radius: 16px;
+  background: #fff;
 }
 
 #productModalThumbs {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin: 12px 0;
+  margin: 16px 0;
+}
+
+.product-thumb {
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: #fff !important;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s ease;
 }
 
 .product-thumb img {
   width: 65px;
   height: 75px;
   object-fit: cover;
+  border-radius: 10px;
 }
 
 .product-thumb.active {
-  border: 3px solid #a64f69;
+  border: 3px solid #c49a45 !important;
+  background: #fff5df !important;
+  transform: translateY(-3px);
 }
 
 .modal-close {
@@ -99,6 +118,19 @@ body[data-page="home"] .home-photo-small {
   right: 12px;
   top: 12px;
   font-size: 22px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #713348 !important;
+  color: white !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.product-modal-box h2 {
+  color: #713348 !important;
+  font-family: Georgia, serif;
 }
   
     /* CUSTOMER PAGE - CREAM & BLUSH THEME */
