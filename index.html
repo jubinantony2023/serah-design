@@ -2962,32 +2962,8 @@ function togglePublish(id){
  saveItems();show();
 }
 function openProduct(id){
+  // Gallery disabled. Customer sees one poster only.
   return;
-}
-  thumbs.style.display=photos.length>1?'flex':'none';
-
-  let navigation=document.getElementById('productPhotoNavigation');
-
-  if(!navigation){
-    navigation=document.createElement('div');
-    navigation.id='productPhotoNavigation';
-    navigation.className='product-photo-navigation';
-    main.insertAdjacentElement('afterend',navigation);
-  }
-
-  navigation.innerHTML=`
-    <button type="button" id="productPhotoPrev">❮ Previous</button>
-    <button type="button" id="productPhotoNext">Next ❯</button>
-  `;
-
-  navigation.style.display=photos.length>1?'flex':'none';
-
-  document.getElementById('productPhotoPrev').onclick=()=>showPhoto(currentIndex-1);
-  document.getElementById('productPhotoNext').onclick=()=>showPhoto(currentIndex+1);
-
-  showPhoto(0);
-  modal.classList.add('open');
-  document.body.style.overflow='hidden';
 }
 document.getElementById('addProductForm').addEventListener('submit', function(e) {
   e.preventDefault();
