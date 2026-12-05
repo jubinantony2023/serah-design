@@ -2962,8 +2962,44 @@ function togglePublish(id){
  saveItems();show();
 }
 function openProduct(id){
-  // Gallery disabled. Customer sees one poster only.
-  return;
+  const product = items.find(x => String(x[5] || '') === String(id));
+  if(!product) return;
+
+  const modal = document.getElementById('productModal');
+  const main = document.getElementById('productModalImage');
+  const thumbs = document.getElementById('productModalThumbs');
+
+  if(!modal || !main) return;
+
+  main.src = product[3];
+  main.alt = product[0] || 'Dress';
+
+  if(thumbs){
+    thumbs.innerHTML = '';
+    thumbs.style.display = 'none';
+  }
+
+  const navigation = document.getElementById('productPhotoNavigation');
+  if(navigation) navigation.style.display = 'none';
+
+  const name = document.getElementById('productModalName');
+  const category = document.getElementById('productModalCategory');
+  const price = document.getElementById('productModalPrice');
+  const size = document.getElementById('productModalSize');
+  const order = document.getElementById('productModalOrder');
+
+  if(name) name.textContent = product[0] || 'Dress';
+  if(category) category.textContent = product[1] || '';
+  if(price) price.textContent = '₹' + formatPrice(product[2]);
+  if(size) size.textContent = 'Size: ' + (product[4] || 'Please confirm size availability on WhatsApp');
+
+  if(order){
+    order.href = 'https://wa.me/919633332292?text=' +
+      encodeURIComponent('Hi SERAH DESIGN! I would like to order this dress. Product Code: ' + (product[8] || 'Not assigned') + '. Dress: ' + product[0]);
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 document.getElementById('addProductForm').addEventListener('submit', function(e) {
   e.preventDefault();
