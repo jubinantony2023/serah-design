@@ -2718,6 +2718,12 @@ function showPage(page, category='All'){
     }
   }
 
+  if(page === 'admin'){
+    if(typeof renderAdminProducts === 'function'){
+      renderAdminProducts();
+    }
+  }
+
   if(page === 'contact'){
     document.body.dataset.page = 'contact';
   }
@@ -2726,7 +2732,6 @@ function showPage(page, category='All'){
     top: 0,
     behavior: 'smooth'
   });
-
 }
 </script>
   <script>
