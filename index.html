@@ -2862,6 +2862,19 @@ window.addEventListener('DOMContentLoaded', function(){
     if(preview) preview.src = savedLogo;
   }
 });
+    function deleteProduct(id){
+  const product = items.find(x => String(x[5] || '') === String(id));
+  if(!product) return;
+
+  if(!confirm('Are you sure you want to delete this dress?')) return;
+
+  items = items.filter(x => String(x[5] || '') !== String(id));
+
+  saveItems();
+  show();
+
+  alert('Dress deleted successfully!');
+}
 function renderAdminProducts(){
  const box=document.getElementById('adminProductList');
  if(!box)return;
