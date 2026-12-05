@@ -2961,6 +2961,7 @@ function togglePublish(id){
  product[7]=product[7]==='draft'?'published':'draft';
  saveItems();show();
 }
+
 function openProduct(id){
   const product = items.find(x => String(x[5] || '') === String(id));
   if(!product) return;
@@ -3000,6 +3001,16 @@ function openProduct(id){
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function closeProduct(){
+  const modal = document.getElementById('productModal');
+
+  if(modal){
+    modal.classList.remove('open');
+  }
+
+  document.body.style.overflow = '';
 }
 document.getElementById('addProductForm').addEventListener('submit', function(e) {
   e.preventDefault();
