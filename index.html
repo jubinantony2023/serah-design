@@ -2935,43 +2935,81 @@ function editProduct(id){
  alert('Product details updated successfully.');
 }
 
-function changeProductPhoto(id){
- const product=items.find(x=>String(x[5]||'')===String(id));
- if(!product)return;
- if(!confirm('Choose new photos for this dress? This will replace its current photos.'))return;
- const picker=document.createElement('input');
- picker.type='file';
- picker.accept='image/*';
- picker.multiple=true;
- picker.onchange=()=>{
-   const files=Array.from(picker.files||[]);
-   if(!files.length)return;
-   if(files.length>6){alert('Please select up to 6 photos.');return;}
-   if(files.some(file=>!file.type.startsWith('image/'))){alert('Please choose image files only.');return;}
-   if(files.reduce((sum,file)=>sum+file.size,0)>2500000){alert('Please choose photos with a combined size under 2.5 MB.');return;}
-   Promise.all(files.map(file=>new Promise((resolve,reject)=>{
-     const reader=new FileReader();
-     reader.onload=()=>resolve(reader.result);
-     reader.onerror=reject;
-     reader.readAsDataURL(file);
-   }))).then(photos=>{
-     const previousMain=product[3];
-     const previousExtras=product[6];
-     product[3]=photos[0];
-     product[6]=photos.slice(1);
-     try{
-       localStorage.setItem('serahProducts',JSON.stringify(items));
-       show();
-       alert('New photos updated. Customer page and Admin page will now show the new photos.');
-     }catch(error){
-       product[3]=previousMain;
-       product[6]=previousExtras;
-       alert('Could not save these photos. Please choose smaller images and try again.');
-     }
-   }).catch(()=>alert('Could not read the selected photos. Please try again.'));
- };
- picker.click();
-}
+document.getElementById('addProductForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const file = document.getElementById('dressPhoto').files[0];
+
+  if (!file) {
+    alert('Please select one dress photo.');
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image file.');
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert('Please choose a photo under 10 MB.');
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Compressing photo...';
+
+  try {
+    const photo = await compressDressPhoto(file);
+
+    const nextNumber = items.reduce((max, item) => {
+      const match = String(item[8] || '').match(/^SD(\d+)$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0) + 1;
+
+    const productCode = 'SD' + String(nextNumber).padStart(3, '0');
+
+    const newProduct = [
+      document.getElementById('dressName').value.trim(),
+      document.getElementById('dressCategory').value,
+      document.getElementById('dressPrice').value.trim(),
+      photo,
+      document.getElementById('dressSize').value.trim() ||
+        'Please confirm size availability on WhatsApp',
+      String(Date.now()),
+      [],
+      'draft',
+      productCode
+    ];
+
+    items.unshift(newProduct);
+
+    try {
+      localStorage.setItem('serahProducts', JSON.stringify(items));
+    } catch (storageError) {
+      items.shift();
+      throw storageError;
+    }
+
+    show();
+    form.reset();
+
+    const preview = document.getElementById('photoPreview');
+    if (preview) {
+      preview.style.display = 'none';
+      preview.innerHTML = '';
+    }
+
+    alert('Dress saved as DRAFT. Product Code: ' + productCode);
+
+  } catch (error) {
+    alert('Could not save photo. Browser storage may be full. Please try a smaller photo.');
+  } finally {
+    button.disabled = false;
+    button.textContent = '＋ Add Dress';
+  }
+});
 
 function togglePublish(id){
  const product=items.find(x=>String(x[5]||'')===String(id));
