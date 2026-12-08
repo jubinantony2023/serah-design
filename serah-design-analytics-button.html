@@ -1,0 +1,3399 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SERAH DESIGN</title>
+  <style>
+  /* SERAH DESIGN - DARK LUXURY HOMEPAGE */
+
+body[data-page="home"] {
+  background: #321326 !important;
+}
+
+body[data-page="home"] #home {
+  background: #321326 !important;
+  color: #fff3e8 !important;
+}
+
+body[data-page="home"] .home-shell {
+  background: #321326 !important;
+}
+
+body[data-page="home"] .home-intro h1 {
+  color: #fff0e5 !important;
+}
+
+body[data-page="home"] .home-intro h1 em {
+  color: #d58ba5 !important;
+}
+
+body[data-page="home"] .home-intro p {
+  color: #ead4dc !important;
+}
+
+body[data-page="home"] .home-kicker {
+  color: #d9ad65 !important;
+}
+
+body[data-page="home"] .home-trust {
+  color: #e5c7d2 !important;
+}
+
+body[data-page="home"] .home-bottom {
+  border-color: #765064 !important;
+  color: #e5c7d2 !important;
+}
+
+body[data-page="home"] .home-photo-small {
+  border-color: #321326 !important;
+}
+
+  #productModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,0.85);
+  overflow-y: auto;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#productModal.open {
+  display: flex;
+}
+
+/* SERAH DESIGN - LUXURY PRODUCT GALLERY */
+
+.product-modal-box {
+  background: linear-gradient(145deg, #fffaf5, #f9e8ed) !important;
+  width: 100%;
+  max-width: 550px;
+  padding: 20px;
+  border: 1px solid #e8c6d1;
+  border-radius: 24px !important;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 45px rgba(65, 25, 42, 0.25);
+}
+
+#productModalImage {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #fff;
+}
+
+#productModalThumbs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.product-thumb {
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: #fff !important;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.product-thumb img {
+  width: 65px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-thumb.active {
+  border: 3px solid #c49a45 !important;
+  background: #fff5df !important;
+  transform: translateY(-3px);
+}
+
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 22px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #713348 !important;
+  color: white !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.product-modal-box h2 {
+  color: #713348 !important;
+  font-family: Georgia, serif;
+}
+  
+    /* CUSTOMER PAGE - CREAM & BLUSH THEME */
+body[data-page="customer"] {
+  --page: #fffaf0;
+  --soft: #f8e9df;
+  --card: #ffffff;
+}
+
+body[data-page="customer"] #shop {
+  background: linear-gradient(135deg, #fffaf0, #f5e3df);
+}
+
+:root{--accent:#a64f69;--gold:#c39a52;--ink:#38252c;--page:#fffaf9;--card:#fff;--soft:#fff0f4;--hero:#fce9ee}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--page)}header {
+  width: 100%;
+  padding: 22px 15px !important;
+  background: #321326 !important;
+  display: flex;
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+    .brand{font: bold 30px Georgia;color:var(--accent);letter-spacing:3px}.brand-name{
+  display:block;
+  font-family:Georgia,serif;
+  font-size:42px;
+  font-weight:bold;
+  color:#D4AF37 !important;
+  letter-spacing:3px;
+  text-align:center;
+  margin:10px 0;
+}.tag{font-size:11px;letter-spacing:2px;color:var(--gold);margin-top:6px}.logo{display:block;width:min(260px,65vw);height:auto;max-height:120px;object-fit:contain;margin:0 auto 4px}.brand-wrap{text-align:center}nav a{
+  display:inline-block;
+  margin:8px;
+  padding:10px 14px;
+  color:var(--ink);
+  text-decoration:none;
+  border-radius:22px;
+  font-weight:600;
+}
+    /* SERAH DESIGN - SAME HEADER ON ALL PAGES */
+
+header {
+  background: #321326 !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.brand-wrap {
+  text-align: center !important;
+  width: 100%;
+}
+
+.brand-name {
+  color: #D4AF37 !important;
+}
+
+.tag {
+  color: #FFFFFF !important;
+}
+
+.logo {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.main-nav {
+  background: #321326 !important;
+  justify-content: center !important;
+}
+
+.main-nav a {
+  color: #D4AF37 !important;
+}
+body[data-page="customer"] nav a:first-child{
+  background:#a85f70;
+  color:white;
+}
+.theme{padding:16px;text-align:center;background:var(--soft)}.theme button,.filters button{padding:10px 13px;margin:4px;border:1px solid var(--gold);border-radius:22px;background:var(--card);color:var(--accent);cursor:pointer}
+.hero{text-align:center;padding:55px 15px;background:var(--hero)}h1,h2{font-family:Georgia;color:var(--accent);font-weight:normal}h1{font-size:clamp(34px,6vw,56px)}.btn,.order{display:inline-block;padding:12px 20px;border-radius:24px;background:var(--accent);color:white;text-decoration:none}section{padding:36px 6%}h2{text-align:center;font-size:32px}.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  max-width:1100px;
+  margin:auto;
+}{text-align:center}
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  max-width:1100px;
+  margin:auto;
+}.card{background:var(--card);border:1px solid #ead7dc;border-radius:14px;overflow:hidden}.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}info{padding:14px}.price{color:var(--accent);font-weight:bold}.small{font-size:13px;line-height:1.5}.order{display:block;text-align:center;background:#278b59;margin-top:12px;border-radius:8px}footer{text-align:center;padding:28px;background:var(--soft)}
+body[data-theme="lavender"]{--accent:#76549a;--gold:#a58ac4;--ink:#30263b;--page:#fbf8ff;--card:#fff;--soft:#f1eafb;--hero:#eee5fa}
+body[data-theme="cream"]{--accent:#87663b;--gold:#c39a52;--ink:#3e3428;--page:#fffaf0;--card:#fffdf8;--soft:#f8f0df;--hero:#f5ead4}
+body[data-theme="black"]{--accent:#e0bd78;--gold:#d6b56e;--ink:#f8f0e4;--page:#211d20;--card:#302a2e;--soft:#342b30;--hero:#282126}
+
+.admin-panel{max-width:900px;margin:24px auto;padding:20px;background:var(--soft);border:1px solid var(--gold);border-radius:16px}
+.admin-panel h2{margin-top:0}.admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.admin-form input,.admin-form select,.admin-form button{width:100%;padding:12px;border:1px solid #d8bdc5;border-radius:9px;font:inherit}
+.admin-form button{background:var(--accent);color:#fff;border:0;cursor:pointer}
+.admin-note{font-size:13px;line-height:1.5;margin-top:12px}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-tools button{padding:10px 14px;border:1px solid var(--gold);border-radius:9px;background:var(--card);color:var(--accent);cursor:pointer}
+.admin-preview{width:100%;max-height:180px;object-fit:contain;display:none;margin-top:10px}
+body[data-page="customer"] .delete-product{display:none}
+.delete-product{background:#9e3346;color:white;border:0;border-radius:7px;padding:8px 10px;cursor:pointer;margin-top:8px}
+#ownerLogin{max-width:520px;margin:22px auto;padding:18px;border:1px solid var(--gold);border-radius:14px;background:var(--soft)}
+#ownerLogin input,#inviteAccept input{width:100%;padding:12px;margin:7px 0;border:1px solid #d8bdc5;border-radius:8px;font:inherit}
+#ownerLogin button,#inviteAccept button{padding:11px 16px;border:0;border-radius:8px;background:var(--accent);color:white;cursor:pointer}
+#ownerStatus{font-size:13px;line-height:1.5;margin-top:8px}
+#adminProductList button{padding:8px 12px;border:1px solid var(--gold);border-radius:8px;background:var(--card);color:var(--accent);cursor:pointer}
+
+#inviteAccept{display:none;max-width:520px;margin:24px auto;padding:20px;background:var(--soft);border:1px solid var(--gold);border-radius:14px}
+
+
+#ownerLoginButton{display:inline-block;padding:12px 24px;border-radius:24px;background:var(--accent);color:white;border:0;cursor:pointer;font:inherit}
+#ownerLogout{padding:9px 14px;border:1px solid var(--gold);border-radius:9px;background:var(--card);color:var(--accent);cursor:pointer}
+
+.card img{cursor:pointer}
+.card img:focus{outline:3px solid var(--gold);outline-offset:-3px}
+.product-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(25,15,20,.78);padding:18px;overflow:auto}
+.product-modal.open{display:flex;align-items:center;justify-content:center}
+.product-modal-box{position:relative;background:var(--card);color:var(--ink);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:16px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.product-modal-box img{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:10px;background:var(--soft)}
+.product-modal-box h2{text-align:left;margin:14px 0 8px}
+.product-modal-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:24px;cursor:pointer}
+.product-modal-price{font-size:22px;font-weight:bold;color:var(--accent);margin:10px 0}
+.product-modal-size{line-height:1.6;margin:8px 0}
+/* SERAH DESIGN - LUXURY ADMIN THEME */
+
+body[data-page="admin"] #manage {
+  background: linear-gradient(135deg, #fffaf0, #f3e5dc) !important;
+  padding: 20px 12px;
+}
+
+body[data-page="admin"] .admin-panel {
+  background: #fffdf8 !important;
+  border: 1px solid #c39a52 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 25px rgba(90, 24, 48, 0.10);
+  padding: 25px !important;
+}
+
+body[data-page="admin"] .admin-panel h2 {
+  color: #5a1830 !important;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+}
+
+body[data-page="admin"] .admin-panel h3 {
+  color: #a67c36 !important;
+}
+
+body[data-page="admin"] .admin-form input,
+body[data-page="admin"] .admin-form select {
+  background: #fffaf5;
+  border: 1px solid #d8bdc5;
+  border-radius: 10px;
+}
+
+body[data-page="admin"] .admin-form button {
+  background: #5a1830 !important;
+  border-radius: 25px;
+}
+
+body[data-page="admin"] .admin-tools button {
+  border-radius: 20px;
+  border: 1px solid #c39a52;
+  color: #5a1830;
+}
+/* ADMIN TEXT VISIBILITY FIX */
+
+body[data-page="admin"] #manage {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage p,
+body[data-page="admin"] #manage label,
+body[data-page="admin"] #manage b,
+body[data-page="admin"] #manage .admin-note {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage input,
+body[data-page="admin"] #manage select {
+  color: #38252c !important;
+}
+
+body[data-page="admin"] #manage input::placeholder {
+  color: #806b70 !important;
+}
+.product-gallery-main{width:100%;max-height:55vh;object-fit:contain;border-radius:10px;background:var(--soft)}
+.product-thumbs{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 4px}
+.product-thumb{flex:0 0 76px;width:76px;height:88px;padding:3px;border:2px solid transparent;border-radius:9px;background:var(--soft);cursor:pointer}
+.product-thumb.active{border-color:var(--accent)}
+.product-thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+
+/* Separate home, customer and owner views */
+body{min-height:100vh}
+  
+body[data-page="home"] .theme,body[data-page="home"] .hero,body[data-page="home"] #shop,body[data-page="home"] #manage,body[data-page="home"] #about{display:none}
+  /* SEPARATE CONTACT PAGE */
+body[data-page="contact"] #home,
+body[data-page="contact"] .theme,
+body[data-page="contact"] .hero,
+body[data-page="contact"] #shop,
+body[data-page="contact"] #about,
+body[data-page="contact"] #manage {
+  display: none !important;
+}
+
+body[data-page="contact"] #contact,
+body[data-page="contact"] footer {
+  display: block !important;
+}
+body:not([data-page="contact"]) #contact {
+  display: none !important;
+}
+
+body[data-page="contact"] #contact {
+  min-height: 70vh;
+  padding: 45px 20px;
+  margin: 25px auto;
+  max-width: 800px;
+  background: linear-gradient(145deg,#fff0f5,#fffaf0);
+  border: 2px solid #d4af37;
+  border-radius: 25px;
+}
+
+body[data-page="customer"] #home,body[data-page="admin"] #home{display:none}
+body[data-page="customer"] #manage,body[data-page="customer"] #manage,body[data-page="admin"] .hero,body[data-page="admin"] #shop,body[data-page="admin"] #about,body[data-page="admin"] #contact{display:none}
+body[data-page="customer"] #customerBack{display:block}
+body[data-page="home"] #customerBack,body[data-page="admin"] #customerBack{display:none}
+body[data-page="customer"] .theme,body[data-page="customer"] .hero,body[data-page="customer"] #shop,body[data-page="customer"] #about,body[data-page="customer"] #contact,body[data-page="customer"] footer{display:block}
+    /* SERAH DESIGN SHOP VISIBILITY FIX */
+body[data-page="shop"] #shop,
+body[data-page="customer"] #shop {
+  display: block !important;
+  min-height: 70vh;
+}
+
+body[data-page="shop"] #products,
+body[data-page="customer"] #products {
+  display: grid !important;
+}
+body[data-page="admin"] #manage,body[data-page="admin"] footer{display:block}
+#home{padding:30px 6% 48px;text-align:center;background:linear-gradient(145deg,#fff7f8,#f8e8ed)}
+.home-intro{
+  max-width:760px;
+  margin:0 auto 25px;
+  padding:25px 10px;
+}
+.home-intro h1{
+  font-family:Georgia,serif;
+  font-size:clamp(42px,7vw,68px);
+  line-height:1.12;
+  color:#D4AF37 !important;
+  margin:18px 0;
+  font-weight:normal;
+}
+.home-intro p{
+  line-height:1.8;
+  font-size:16px;
+  color:#634b53;
+}
+    /* SERAH DESIGN CUSTOMER PAGE TEST */
+body[data-page="customer"] #home,
+body[data-page="customer"] #manage {
+  display: none !important;
+}
+
+body[data-page="customer"] #shop {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 70vh !important;
+}
+
+body[data-page="customer"] #products {
+  display: grid !important;
+  visibility: visible !important;
+}
+.home-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:24px auto 30px}
+.home-photos img{width:100%;height:clamp(150px,28vw,290px);object-fit:cover;border-radius:15px;box-shadow:0 5px 18px #5a26301c}
+.home-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px auto}.home-actions button,.back-home{border:0;padding:14px 24px;border-radius:28px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.home-actions .secondary{background:#fff;color:var(--accent);border:1px solid var(--gold)}
+.page-back{padding:12px 6% 0}.page-back button{padding:9px 15px;border:1px solid var(--gold);border-radius:22px;background:var(--card);color:var(--accent);cursor:pointer}
+@media(max-width:520px){.home-photos{gap:7px}.home-photos img{height:155px}}
+
+/* SERAH DESIGN boutique-style home refresh */
+body[data-page="home"]{background:#fbf6f2;color:#34252a}
+body[data-page="home"] header{background:#fbf6f2;padding:22px 7%;border-bottom:1px solid #eadbd3;align-items:center}
+body[data-page="home"] .logo{width:min(245px,62vw);max-height:92px;margin:0 auto}
+body[data-page="home"] .logo{width:min(245px,62vw);max-height:92px;margin:0 auto}
+header.brand-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5.2vw,58px);font-weight:700;letter-spacing:5px;line-height:1.12;margin:10px 0 7px;background:linear-gradient(100deg,#6f263f 5%,#b16a58 48%,#8a5424 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 3px 12px rgba(133,73,70,.10)}
+.tag{color:#a47b58;letter-spacing:3px}
+#home{padding:0 7%;background:radial-gradient(circle at 78% 28%,#f6e7df 0,transparent 34%),linear-gradient(120deg,#fbf6f2 0%,#f8eee8 100%);overflow:hidden}
+.home-shell{
+  max-width:1200px;
+  min-height:650px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1.04fr;
+  align-items:center;
+  gap:5%;
+  padding:65px 5% 50px;
+  background:linear-gradient(135deg,#fff8f7,#f8e5eb);
+  border-radius:0 0 30px 30px;
+}.home-intro{text-align:left;max-width:520px;margin:0}
+.home-kicker{display:inline-block;color:#a47b58;font-size:11px;font-weight:bold;letter-spacing:3px;margin-bottom:18px}
+.home-intro h1{font-family:Georgia,serif;color:#442d32;font-size:clamp(42px,5.6vw,72px);line-height:1.04;letter-spacing:-1.8px;margin:0 0 22px}
+.home-intro h1 em{color:#a85f70;font-weight:normal}
+.home-intro p{max-width:440px;color:#78666a;font-size:16px;line-height:1.9;margin:0 0 28px}
+.home-actions{justify-content:flex-start;gap:12px;margin:0 0 25px}
+.home-actions button{padding:15px 23px;border-radius:4px;background:#a85f70;color:white;font-size:14px;letter-spacing:.3px;box-shadow:0 8px 20px #8f4c5b24;transition:transform .2s,box-shadow .2s}
+.home-actions button:hover{transform:translateY(-2px);box-shadow:0 11px 24px #8f4c5b35}
+.home-actions button span{font-size:18px;margin-left:8px}
+.home-actions .secondary{background:transparent;color:#76535a;border:1px solid #c9a995;box-shadow:none}
+.home-trust{display:flex;gap:20px;flex-wrap:wrap;color:#92766d;font-size:11px;letter-spacing:.5px}
+.home-visual{height:480px;position:relative;max-width:570px;width:100%;margin:auto}
+.home-photo-main{position:absolute;right:4%;top:0;width:70%;height:100%;overflow:hidden;border-radius:48% 48% 4px 4px;box-shadow:0 20px 45px #5a30301c}
+.home-photo-main img,.home-photo-small img{width:100%;height:100%;object-fit:cover;display:block}
+.home-photo-small{position:absolute;left:0;bottom:28px;width:38%;height:48%;overflow:hidden;border:8px solid #fbf6f2;border-radius:48% 48% 4px 4px;box-shadow:0 12px 30px #5a303026}
+.home-stamp{position:absolute;right:0;bottom:22px;background:#fffaf5;color:#9a6b5b;border:1px solid #d8bda9;border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:9px;letter-spacing:2px;line-height:1.7;transform:rotate(9deg);box-shadow:0 8px 20px #5a303018}
+.home-stamp b{font-family:Georgia,serif;font-size:14px;letter-spacing:1px}
+.home-bottom{max-width:1200px;margin:auto;border-top:1px solid #e7d8d0;padding:17px 0 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9b8177;font-size:10px;letter-spacing:2px}
+.home-bottom a{color:#a85f70;text-decoration:none;letter-spacing:.5px;font-size:12px}
+@media(max-width:760px){body[data-page="home"] header{padding:16px 5%}body[data-page="home"] .brand-name{font-size:clamp(30px,8vw,43px);letter-spacing:3px;margin:8px 0 5px}#home{padding:0 6%}.home-shell{grid-template-columns:1fr;gap:28px;padding:38px 0 25px;min-height:0}.home-intro{text-align:center;margin:auto}.home-kicker{font-size:10px;letter-spacing:2px}.home-intro h1{font-size:clamp(40px,11vw,58px)}.home-intro p{font-size:14px;margin-left:auto;margin-right:auto}.home-actions{justify-content:center}.home-actions button{padding:13px 17px;font-size:13px}.home-trust{justify-content:center;font-size:10px;gap:10px}.home-visual{height:330px;max-width:460px}.home-photo-main{width:69%;right:7%}.home-photo-small{width:38%;height:47%;bottom:18px}.home-stamp{width:82px;height:82px;font-size:8px;right:0;bottom:12px}.home-stamp b{font-size:11px}.home-bottom{justify-content:center;text-align:center;padding:15px 0 19px}}
+@media(max-width:380px){.home-actions{flex-direction:column;align-items:stretch}.home-actions button{width:100%}.home-visual{height:285px}}
+
+.social-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 14px 30px;background:var(--page)}
+.social-links a{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid var(--gold);border-radius:28px;background:var(--card);color:var(--accent);text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 5px 18px rgba(70,35,45,.06);transition:transform .2s,box-shadow .2s}
+.social-links a:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(70,35,45,.12)}
+.social-links svg{width:19px;height:19px;display:block;fill:currentColor;flex:none}
+.social-heading{text-align:center;padding:8px 12px 0;color:var(--gold);font:12px Georgia,serif;letter-spacing:2px;background:var(--page)}
+/* SERAH DESIGN - NEW LUXURY HOMEPAGE */
+body[data-page="home"] .home-shell {
+  max-width: 1200px;
+  min-height: 650px;
+  margin: auto;
+  padding: 65px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  background: linear-gradient(135deg,#fff8f6,#f6e2e9);
+  border-radius: 0 0 35px 35px;
+}
+
+body[data-page="home"] .home-intro {
+  max-width: 600px;
+  margin: 0;
+  padding: 15px;
+}
+
+body[data-page="home"] .home-kicker {
+  color: #a77b49;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+body[data-page="home"] .home-intro h1 {
+  font-family: Georgia,serif;
+  font-size: clamp(42px,5vw,68px);
+  line-height: 1.12;
+  color: #5a1830;
+  margin: 22px 0;
+}
+
+body[data-page="home"] .home-intro h1 em {
+  color: #ad637b;
+}
+
+body[data-page="home"] .home-intro p {
+  color: #725c62;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+body[data-page="home"] .home-actions button {
+  background: #5a1830;
+  color: white;
+  border: 1px solid #5a1830;
+  border-radius: 30px;
+  padding: 15px 24px;
+  cursor: pointer;
+}
+
+body[data-page="home"] .home-actions button.secondary {
+  background: transparent;
+  color: #5a1830;
+}
+
+body[data-page="home"] .home-trust {
+  color: #8d674f;
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+body[data-page="home"] .home-visual {
+  position: relative;
+}
+
+body[data-page="home"] .home-photo-main img,
+body[data-page="home"] .home-photo-small img {
+  border-radius: 180px 180px 25px 25px;
+  box-shadow: 0 15px 35px #5a183022;
+}
+
+body[data-page="home"] .home-stamp {
+  background: #5a1830;
+  color: #f7dfb5;
+  border: 4px solid #fff8f6;
+}
+
+body[data-page="home"] .home-bottom {
+  padding: 24px 5%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #76515e;
+  letter-spacing: 1px;
+}
+
+body[data-page="home"] .home-bottom a {
+  color: #5a1830;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width:760px) {
+  body[data-page="home"] .home-shell {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 35px 5%;
+  }
+  body[data-page="home"] .home-intro {
+    text-align: center;
+    margin: auto;
+  }
+  body[data-page="home"] .home-trust {
+    justify-content: center;
+  }
+  body[data-page="home"] .home-visual {
+    min-height: 330px;
+  }
+  body[data-page="home"] .home-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+  /* PREMIUM SERAH DESIGN HOMEPAGE */
+body[data-page="home"] .premium-home {
+  background: linear-gradient(135deg,#fff8f5,#f4e2e8,#fffaf0);
+  border: 1px solid #ead3c0;
+  border-radius: 0 0 35px 35px;
+  padding: 65px 6%;
+}
+
+body[data-page="home"] .premium-title {
+  font-family: Georgia,serif;
+  font-size: clamp(55px,7vw,90px);
+  line-height: .95;
+  color: #5a1830;
+  letter-spacing: 5px;
+}
+
+body[data-page="home"] .premium-title em {
+  color: #b77b57;
+}
+
+body[data-page="home"] .gold-line {
+  width: 100px;
+  height: 3px;
+  background: #c39a52;
+  margin: 22px 0;
+}
+
+body[data-page="home"] .home-intro h2 {
+  font-family: Georgia,serif;
+  color: #81505c;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+body[data-page="home"] .premium-visual img {
+  border: 5px solid #fff;
+  box-shadow: 0 15px 35px #5a183033;
+}
+
+body[data-page="home"] .home-stamp {
+  background: #5a1830;
+  color: #f6dfb7;
+  border: 3px solid #c39a52;
+}
+
+body[data-page="home"] .home-actions button {
+  background: #5a1830;
+  color: white;
+  border-radius: 30px;
+  padding: 15px 23px;
+}
+
+body[data-page="home"] .home-actions button.secondary {
+  background: transparent;
+  color: #5a1830;
+  border: 1px solid #5a1830;
+}
+
+body[data-page="home"] .social-heading {
+  color: #80505b;
+  text-align: center;
+  font-family: Georgia,serif;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+body[data-page="home"] .social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+}
+
+body[data-page="home"] .social-links a {
+  color: #5a1830;
+  border: 1px solid #c39a52;
+  border-radius: 25px;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+@media(max-width:760px) {
+  body[data-page="home"] .premium-home {
+    padding: 35px 5%;
+  }
+  body[data-page="home"] .premium-home .home-intro {
+    text-align: center;
+  }
+  body[data-page="home"] .gold-line {
+    margin: 20px auto;
+  }
+}
+  /* SERAH DESIGN - LUXURY COLLECTION */
+.featured-collection {
+  padding: 65px 5%;
+  background: linear-gradient(135deg,#fff9f6,#f5e5e9,#fffaf0);
+  text-align: center;
+}
+
+.collection-heading span {
+  color: #b58a50;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.collection-heading h2 {
+  color: #5a1830;
+  font-family: Georgia,serif;
+  font-size: clamp(30px,5vw,48px);
+  margin: 14px 0;
+}
+
+.collection-heading p {
+  color: #80636b;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.category-card {
+  background: white;
+  padding: 12px 12px 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #5a183018;
+}
+
+.category-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.category-card h3 {
+  color: #5a1830;
+  font-family: Georgia,serif;
+  font-size: 21px;
+}
+
+.category-card button {
+  background: #5a1830;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+  .category-card img {
+    height: 320px;
+  }
+}
+  /* PREMIUM SERAH DESIGN HOMEPAGE */
+body[data-page="home"] .premium-home {
+  background: linear-gradient(135deg,#fff8f5,#f4e2e8,#fffaf0);
+  border: 1px solid #ead3c0;
+  border-radius: 0 0 35px 35px;
+  padding: 65px 6%;
+}
+
+body[data-page="home"] .premium-title {
+  font-family: Georgia,serif;
+  font-size: clamp(55px,7vw,90px);
+  line-height: .95;
+  color: #5a1830;
+  letter-spacing: 5px;
+}
+
+body[data-page="home"] .premium-title em {
+  color: #b77b57;
+}
+
+body[data-page="home"] .gold-line {
+  width: 100px;
+  height: 3px;
+  background: #c39a52;
+  margin: 22px 0;
+}
+
+body[data-page="home"] .home-intro h2 {
+  font-family: Georgia,serif;
+  color: #81505c;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+body[data-page="home"] .premium-visual img {
+  border: 5px solid #fff;
+  box-shadow: 0 15px 35px #5a183033;
+}
+
+body[data-page="home"] .home-stamp {
+  background: #5a1830;
+  color: #f6dfb7;
+  border: 3px solid #c39a52;
+}
+
+body[data-page="home"] .home-actions button {
+  background: #5a1830;
+  color: white;
+  border-radius: 30px;
+  padding: 15px 23px;
+}
+
+body[data-page="home"] .home-actions button.secondary {
+  background: transparent;
+  color: #5a1830;
+  border: 1px solid #5a1830;
+}
+
+body[data-page="home"] .social-heading {
+  color: #80505b;
+  text-align: center;
+  font-family: Georgia,serif;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+body[data-page="home"] .social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+}
+
+body[data-page="home"] .social-links a {
+  color: #5a1830;
+  border: 1px solid #c39a52;
+  border-radius: 25px;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+@media(max-width:760px) {
+  body[data-page="home"] .premium-home {
+    padding: 35px 5%;
+  }
+  body[data-page="home"] .premium-home .home-intro {
+    text-align: center;
+  }
+  body[data-page="home"] .gold-line {
+    margin: 20px auto;
+  }
+}
+.main-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 10px;
+  background: #fbf6f2;
+  border-bottom: 1px solid #eadbd3;
+}
+
+.main-nav a {
+  color: #80566a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 10px 14px;
+  border: 1px solid #d9b9c5;
+  border-radius: 22px;
+}
+
+.main-nav a:hover {
+  background: #80566a;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .main-nav {
+    gap: 6px;
+  }
+  .main-nav a {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+  .info-section {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 20px auto;
+  max-width: 850px;
+  background: #fff8f7;
+  border-radius: 18px;
+  border: 1px solid #eadbd3;
+}
+
+body[data-page="about"] #about {
+  display: block !important;
+  visibility: visible !important;
+  background: linear-gradient(145deg, #fff0f5, #fffaf0);
+  border: 2px solid #d4af37;
+  border-radius: 25px;
+  padding: 35px 20px;
+  box-shadow: 0 8px 25px rgba(180, 130, 80, 0.15);
+}
+
+body[data-page="about"] #about h2 {
+  color: #9b526b;
+  letter-spacing: 2px;
+}
+
+body[data-page="about"] #about h3 {
+  color: #b18a32;
+}
+}
+
+.info-section h2 {
+  color: #80566a;
+  letter-spacing: 2px;
+  font-size: 22px;
+}
+
+.info-section p {
+  color: #66545b;
+  line-height: 1.8;
+}
+
+.info-section a {
+  display: inline-block;
+  background: #80566a;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+  body[data-page="home"] #home .info-section {
+  display: block;
+}
+  body[data-page="about"] #home,
+body[data-page="about"] .theme,
+body[data-page="about"] .hero,
+body[data-page="about"] #shop,
+body[data-page="about"] #manage,
+body[data-page="about"] #contact,
+body[data-page="about"] footer {
+  display: none;
+}
+
+body[data-page="about"] #about {
+  display: block;
+}
+  .founder-names {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #b18a32;
+  text-align: center;
+  margin: 18px auto;
+  text-shadow: 1px 2px 4px rgba(180, 130, 50, 0.2);
+}
+  /* SERAH DESIGN CONTACT */
+#contact {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff5f5, #f8e8e8);
+  border-radius: 20px;
+  margin: 30px 12px;
+}
+
+#contact h2 {
+  color: #8b5264;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.contact-intro {
+  color: #765c63;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  margin: auto;
+}
+
+.contact-details a {
+  display: block;
+  padding: 17px;
+  background: white;
+  color: #875367;
+  text-decoration: none;
+  border: 1px solid #efd5dc;
+  border-radius: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(120,70,85,.08);
+}
+
+.contact-details a:hover {
+  background: #f8e3e9;
+}
+
+.contact-details span {
+  display: block;
+  margin-top: 7px;
+}
+
+.contact-thanks {
+  margin-top: 28px;
+  color: #956477;
+  font-style: italic;
+}
+  body[data-page="contact"] #home,
+body[data-page="contact"] .theme,
+body[data-page="contact"] .hero,
+body[data-page="contact"] #shop,
+body[data-page="contact"] #about,
+body[data-page="contact"] #manage {
+  display:none;
+}
+
+body[data-page="contact"] #contact,
+body[data-page="contact"] footer {
+  display:block;
+}
+  /* FIX: Hide About page while shopping */
+body[data-page="customer"] #about {
+  display: none !important;
+}
+  /* SERAH DESIGN - PREMIUM WELCOME BANNER */
+body[data-page="home"] .premium-home {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 65px 6%;
+  overflow: hidden;
+}
+
+body[data-page="home"] .home-kicker {
+  color: #b18a32;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+body[data-page="home"] .home-intro p {
+  color: #765e64;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+body[data-page="home"] .home-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+  color: #936b43;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+body[data-page="home"] .home-visual {
+  position: relative;
+  min-width: 0;
+}
+
+body[data-page="home"] .home-photo-main img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  border-radius: 180px 180px 25px 25px;
+}
+
+body[data-page="home"] .home-photo-small {
+  position: absolute;
+  width: 38%;
+  right: -15px;
+  bottom: -25px;
+}
+
+body[data-page="home"] .home-photo-small img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+body[data-page="home"] .home-stamp {
+  position: absolute;
+  left: -25px;
+  bottom: 35px;
+  padding: 16px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 12px;
+}
+
+body[data-page="home"] .home-actions button {
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+body[data-page="home"] .home-actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #5a183033;
+}
+
+@media(max-width:760px) {
+  body[data-page="home"] .premium-home {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 35px 6%;
+  }
+
+  body[data-page="home"] .home-intro p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body[data-page="home"] .home-trust {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  body[data-page="home"] .home-photo-main img {
+    height: 380px;
+  }
+
+  body[data-page="home"] .home-photo-small {
+    right: 0;
+    bottom: -15px;
+  }
+
+  body[data-page="home"] .home-stamp {
+    left: 0;
+    bottom: 20px;
+  }
+}
+  /* DARK LUXURY HOME DESIGN */
+body[data-page="home"] .premium-home {
+  background: linear-gradient(135deg,#24101f,#51223e,#2b1428) !important;
+  border: 1px solid #c69a65 !important;
+}
+
+body[data-page="home"] .premium-title {
+  color: #fff0dc !important;
+}
+
+body[data-page="home"] .premium-title em {
+  color: #d99bb3 !important;
+}
+
+body[data-page="home"] .home-kicker {
+  color: #e4b66e !important;
+}
+
+body[data-page="home"] .home-intro h2 {
+  color: #f4dce5 !important;
+}
+
+body[data-page="home"] .home-intro p {
+  color: #f2e5eb !important;
+}
+
+body[data-page="home"] .gold-line {
+  background: #d6a45f !important;
+}
+
+body[data-page="home"] .home-trust {
+  color: #e9c18c !important;
+}
+
+body[data-page="home"] .home-stamp {
+  background: #8a3659 !important;
+  color: #fff0dc !important;
+  border-color: #d6a45f !important;
+}
+
+body[data-page="home"] .home-actions button {
+  background: #a34f70 !important;
+  color: white !important;
+}
+  /* LUXURY DARK HEADER & NAVIGATION */
+body[data-page="home"] header {
+  background: #321326 !important;
+  border-bottom: 1px solid #c69a65 !important;
+}
+
+body[data-page="home"] .brand-name {
+  color: #f8e8d5 !important;
+}
+
+body[data-page="home"] .tag {
+  color: #d6a45f !important;
+}
+
+body[data-page="home"] .main-nav {
+  background: #321326 !important;
+  border-color: #8a536b !important;
+}
+
+body[data-page="home"] .main-nav a {
+  background: #51223e !important;
+  color: #fff0dc !important;
+  border: 1px solid #c69a65 !important;
+}
+
+body[data-page="home"] .main-nav a:hover {
+  background: #a34f70 !important;
+  color: white !important;
+}
+  .shop-by-category {
+  padding: 45px 5%;
+  text-align: center;
+  background: #fff8f5;
+}
+
+.category-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.category-box {
+  background: white;
+  border: 1px solid #e8d3c5;
+  border-radius: 18px;
+  padding: 25px 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #5a183015;
+}
+
+.category-box span {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.category-box h3 {
+  color: #5a1830;
+  font-size: 15px;
+}
+
+@media(max-width:600px) {
+  .category-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+    /* CUSTOMER PAGE BACKGROUND */
+body[data-page="customer"] #shop {
+  background: linear-gradient(135deg, #fff5f0, #f8e5eb, #fffaf2) !important;
+  padding: 35px 20px;
+  border-radius: 25px;
+  margin: 20px auto;
+}
+
+body[data-page="customer"] #shop h2 {
+  color: #5a1830;
+}
+    /* SERAH DESIGN - LUXURY HOME PAGE MAKEOVER */
+
+body[data-page="home"] #home {
+  background: #f8f2e9 !important;
+  color: #48202f !important;
+  padding: 45px 5% !important;
+}
+
+body[data-page="home"] #home .home-shell {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+body[data-page="home"] #home .home-intro {
+  text-align: left;
+  padding: 35px 10px;
+}
+
+body[data-page="home"] #home .home-kicker {
+  color: #a77c42 !important;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body[data-page="home"] #home .home-intro h1 {
+  color: #572337 !important;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.15;
+}
+
+body[data-page="home"] #home .home-intro h1 em {
+  color: #b28b55 !important;
+}
+
+body[data-page="home"] #home .home-intro p {
+  color: #725c5c !important;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+body[data-page="home"] #home .gold-line {
+  background: #b28b55 !important;
+  width: 85px;
+  height: 3px;
+  margin: 22px 0;
+}
+
+body[data-page="home"] #home .home-actions button {
+  background: #572337 !important;
+  color: #fff !important;
+  border: 1px solid #572337 !important;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+body[data-page="home"] #home .home-actions button:hover {
+  background: #a77c42 !important;
+  border-color: #a77c42 !important;
+}
+
+body[data-page="home"] #home .home-actions button.secondary {
+  background: transparent !important;
+  color: #572337 !important;
+}
+
+body[data-page="home"] #home .home-trust {
+  color: #a77c42 !important;
+  letter-spacing: 2px;
+  margin-top: 30px;
+}
+
+body[data-page="home"] #home .home-photo-main img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 180px 180px 20px 20px;
+  box-shadow: 0 15px 40px #57233725;
+}
+
+body[data-page="home"] #home .home-photo-small img {
+  border: 5px solid #f8f2e9;
+  border-radius: 18px;
+}
+
+body[data-page="home"] #home .home-stamp {
+  background: #572337 !important;
+  color: #f8e8ce !important;
+  border: 2px solid #b28b55;
+  border-radius: 50%;
+}
+
+body[data-page="home"] #home .home-bottom {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 22px;
+  background: #572337 !important;
+  color: #fff !important;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+body[data-page="home"] #home .home-bottom a {
+  color: #f3d8a9 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body[data-page="home"] #home .featured-collection,
+body[data-page="home"] #home .shop-by-category {
+  background: #fffaf4 !important;
+  color: #572337 !important;
+  padding: 55px 20px;
+  margin-top: 35px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+body[data-page="home"] #home .collection-heading span {
+  color: #a77c42 !important;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+body[data-page="home"] #home .collection-heading h2,
+body[data-page="home"] #home .shop-by-category h2 {
+  color: #572337 !important;
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+body[data-page="home"] #home .category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: 30px auto 0;
+}
+
+body[data-page="home"] #home .category-card {
+  background: #f8f2e9 !important;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #57233715;
+}
+
+body[data-page="home"] #home .category-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+body[data-page="home"] #home .category-card h3 {
+  color: #572337 !important;
+  padding: 10px;
+}
+
+body[data-page="home"] #home .category-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+body[data-page="home"] #home .category-box {
+  background: #f8f2e9 !important;
+  border: 1px solid #d8bd91 !important;
+  border-radius: 15px;
+  padding: 25px 12px;
+  color: #572337 !important;
+  cursor: pointer;
+  transition: .3s;
+}
+
+body[data-page="home"] #home .category-box:hover {
+  background: #572337 !important;
+  color: #fff !important;
+  transform: translateY(-5px);
+}
+
+@media(max-width:700px) {
+  body[data-page="home"] #home .home-shell {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  body[data-page="home"] #home .home-intro {
+    padding: 15px 5px;
+  }
+
+  body[data-page="home"] #home .home-photo-main img {
+    height: 380px;
+  }
+
+  body[data-page="home"] #home .category-grid,
+  body[data-page="home"] #home .category-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  body[data-page="home"] #home .home-bottom {
+    text-align: center;
+    justify-content: center;
+  }
+}
+    body[data-page="home"] #home {
+  background: #f8f2e9 !important;
+}
+    body[data-page="customer"] {
+  background: #F8F2E9 !important;
+}
+
+body[data-page="customer"] #customer {
+  background: #F8F2E9 !important;
+  color: #572337 !important;
+}
+    /* CUSTOMER LOGIN - SERAH DESIGN WHITE COLOR */
+body[data-page="customer"] #manage h1,
+body[data-page="customer"] #manage h2,
+body[data-page="customer"] #manage h3 {
+  color: #ffffff !important;
+}
+    body[data-page="customer"] #ownerLoginBox p {
+  color: #ffffff !important;
+}
+    /* CUSTOMER PAGE - WHITE SERAH DESIGN HEADING */
+body[data-page="customer"] h1,
+body[data-page="customer"] .home-intro h1 {
+  color: #ffffff !important;
+}
+    /* CUSTOMER PAGE WELCOME HEADING WHITE */
+body[data-page="customer"] .home-kicker {
+  color: #ffffff !important;
+}
+    /* CUSTOMER PAGE BRAND NAME WHITE */
+body[data-page="customer"] .brand-name {
+  color: #ffffff !important;
+}
+    /* SERAH DESIGN - CUSTOMER PAGE SOFT PINK */
+body[data-page="customer"] {
+  background: #fff4f0 !important;
+}
+
+body[data-page="customer"] #shop {
+  background: linear-gradient(135deg, #fff4f0, #f9e8ed) !important;
+}/* FORCE CUSTOMER PAGE PINK BACKGROUND */
+body[data-page="customer"] #shop,
+body[data-page="customer"] #products {
+  background-color: #fff0f5 !important;
+}
+
+body[data-page="customer"] {
+  background-color: #fff0f5 !important;
+}
+    /* CUSTOMER PAGE - HIDE UNNECESSARY MENU */
+body[data-page="customer"] .main-nav a[onclick*="showPage('home')"],
+body[data-page="customer"] .main-nav a[onclick*="showPage('about')"],
+body[data-page="customer"] .main-nav a[onclick*="showPage('contact')"] {
+  display: none !important;
+}
+    * /* SERAH DESIGN - PREMIUM PRODUCT CARDS */
+body[data-page="customer"] #products > * {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 20px rgba(90, 24, 48, 0.10) !important;
+  overflow: hidden;
+  padding: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body[data-page="customer"] #products > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(90, 24, 48, 0.16) !important;
+}
+    /* CUSTOMER PAGE - PREMIUM BURGUNDY BUTTONS */
+body[data-page="customer"] button,
+body[data-page="customer"] .btn {
+  background: #572337 !important;
+  color: #ffffff !important;
+  border: 1px solid #572337 !important;
+  border-radius: 25px !important;
+  padding: 11px 22px !important;
+  font-weight: 600;
+}
+
+body[data-page="customer"] button:hover,
+body[data-page="customer"] .btn:hover {
+  background: #7b3450 !important;
+  color: #ffffff !important;
+}
+    /* CUSTOMER NAVIGATION - BURGUNDY PREMIUM */
+body[data-page="customer"] .main-nav a {
+  background: #572337 !important;
+  color: #ffffff !important;
+  border: 1px solid #572337 !important;
+  border-radius: 25px !important;
+  padding: 12px 22px !important;
+  font-weight: 600 !important;
+  transition: 0.3s ease;
+}
+
+body[data-page="customer"] .main-nav a:hover {
+  background: #7b3450 !important;
+  color: #ffffff !important;
+}
+    /* SERAH DESIGN - PREMIUM CUSTOMER PRODUCT CARDS */
+
+body[data-page="customer"] .card {
+  background: #ffffff !important;
+  border: 1px solid #f0d5df !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(87,35,55,0.12) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body[data-page="customer"] .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(87,35,55,0.18) !important;
+}
+
+body[data-page="customer"] .card img {
+  height: 290px !important;
+  object-fit: cover;
+}
+
+body[data-page="customer"] .card .info {
+  background: #ffffff !important;
+  padding: 18px !important;
+  color: #572337 !important;
+  text-align: center;
+}
+
+body[data-page="customer"] .card .info h3 {
+  color: #572337 !important;
+  font-family: Georgia, serif;
+}
+
+body[data-page="customer"] .card .price {
+  color: #8b1745 !important;
+  font-size: 21px !important;
+  font-weight: bold;
+}
+
+body[data-page="customer"] .card .order {
+  background: #572337 !important;
+  color: #ffffff !important;
+  border-radius: 25px !important;
+  padding: 12px !important;
+}
+    /* SERAH DESIGN - PRODUCT CARD ALIGNMENT */
+
+body[data-page="customer"] .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-page="customer"] .card .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  min-height: 225px;
+}
+
+body[data-page="customer"] .card .info h3 {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 6px;
+}
+
+body[data-page="customer"] .card .price {
+  min-height: 28px;
+  margin: 12px 0;
+}
+
+body[data-page="customer"] .card .small {
+  min-height: 20px;
+  margin: 6px 0;
+}
+
+body[data-page="customer"] .card .order {
+  margin-top: auto !important;
+  width: auto;
+  align-self: center;
+  min-width: 150px;
+}
+    /* SERAH DESIGN - COMPACT PRODUCT CARDS */
+
+body[data-page="customer"] .card img {
+  height: 230px !important;
+  object-fit: cover !important;
+}
+
+body[data-page="customer"] .card .info {
+  min-height: 190px !important;
+  padding: 12px !important;
+}
+
+body[data-page="customer"] .card .info h3 {
+  min-height: 42px !important;
+  margin-bottom: 4px !important;
+}
+
+body[data-page="customer"] .card .price {
+  margin: 7px 0 !important;
+}
+
+body[data-page="customer"] .card .small {
+  margin: 4px 0 !important;
+}
+
+body[data-page="customer"] .card {
+  border-radius: 18px !important;
+}
+
+body[data-page="customer"] nav {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+body[data-page="customer"] nav a:first-child {
+  display: inline-block !important;
+  background: #a85f70 !important;
+  color: white !important;
+  padding: 10px 16px !important;
+  border-radius: 22px;
+}
+  body[data-page="customer"] nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+body[data-page="customer"] nav a {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+  body[data-page="customer"] .main-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  visibility: visible !important;
+}
+
+body[data-page="customer"] .main-nav a {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+  body[data-page="home"] .home-intro h1,
+body[data-page="home"] .home-intro h1 em {
+  color: #d4af37 !important;
+}
+  /* SERAH DESIGN PAGE VISIBILITY */
+
+main > section {
+  display: none !important;
+}
+
+body[data-page="home"] main > #home {
+  display: block !important;
+}
+
+body[data-page="customer"] main > #shop {
+  display: block !important;
+}
+
+body[data-page="about"] main > #about {
+  display: block !important;
+}
+
+body[data-page="contact"] main > #contact {
+  display: block !important;
+}
+
+body[data-page="admin"] main > #manage {
+  display: block !important;
+}
+  /* SERAH DESIGN - FINAL PAGE VISIBILITY FIX */
+
+/* HOME PAGE */
+body[data-page="home"] #home {
+  display: block !important;
+}
+body[data-page="home"] #shop,
+body[data-page="home"] #about,
+body[data-page="home"] #manage,
+body[data-page="home"] #contact {
+  display: none !important;
+}
+
+/* SHOP PAGE */
+body[data-page="customer"] #home,
+body[data-page="customer"] #about,
+body[data-page="customer"] #manage,
+body[data-page="customer"] #contact {
+  display: none !important;
+}
+body[data-page="customer"] #shop {
+  display: block !important;
+}
+
+/* ABOUT PAGE */
+body[data-page="about"] #home,
+body[data-page="about"] #shop,
+body[data-page="about"] #manage,
+body[data-page="about"] #contact {
+  display: none !important;
+}
+body[data-page="about"] #about {
+  display: block !important;
+}
+
+/* CONTACT PAGE */
+body[data-page="contact"] #home,
+body[data-page="contact"] #shop,
+body[data-page="contact"] #about,
+body[data-page="contact"] #manage {
+  display: none !important;
+}
+body[data-page="contact"] main > #contact {
+  display: block !important;
+}
+body[data-page="contact"] > #contact {
+  display: none !important;
+}
+
+/* ADMIN PAGE */
+body[data-page="admin"] #home,
+body[data-page="admin"] #shop,
+body[data-page="admin"] #about,
+body[data-page="admin"] #contact {
+  display: none !important;
+}
+body[data-page="admin"] #manage {
+  display: block !important;
+}
+  /* SERAH DESIGN - FULL DRESS PHOTO */
+body[data-page="customer"] #products .card > img {
+  height: 280px !important;
+  object-fit: contain !important;
+  background: #fff7f8 !important;
+  padding: 8px;
+  box-sizing: border-box;
+}
+  body[data-page="home"] #ownerLoginBox,
+body[data-page="home"] #ownerLoginBox h2,
+body[data-page="home"] #ownerLoginBox p,
+body[data-page="home"] #ownerLoginBox label {
+  color: #ffffff !important;
+}
+  body[data-page="home"] #ownerLogin,
+body[data-page="home"] #ownerLogin *,
+body[data-page="home"] #ownerLoginBox,
+body[data-page="home"] #ownerLoginBox * {
+  color: #ffffff !important;
+}
+  /* SERAH DESIGN - LUXURY CUSTOMER CARDS */
+body[data-page="customer"] #products .card {
+  background: #fffaf5 !important;
+  border: 1px solid #e6c9a8 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 25px rgba(50, 19, 38, 0.18) !important;
+  padding: 0 0 18px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+}
+
+body[data-page="customer"] #products .card:hover {
+  transform: translateY(-7px) !important;
+  box-shadow: 0 14px 30px rgba(50, 19, 38, 0.25) !important;
+}
+
+body[data-page="customer"] #products .card img {
+  background: #f8edf0 !important;
+  border-radius: 16px !important;
+}
+
+body[data-page="customer"] #products .card h3 {
+  color: #5a1830 !important;
+  font-family: Georgia, serif !important;
+  font-size: 20px !important;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #a07828 !important;
+  font-weight: bold !important;
+}
+  /* SERAH DESIGN - CUSTOMER HEADER */
+body[data-page="customer"] header,
+body[data-page="customer"] nav {
+  background: #321326 !important;
+  color: #d4af37 !important;
+}
+
+body[data-page="customer"] header *,
+body[data-page="customer"] nav * {
+  color: #d4af37 !important;
+}
+  /* SERAH DESIGN HEADER FIX */
+body[data-page="customer"] header {
+  background: #321326 !important;
+  padding: 20px 10px !important;
+}
+
+body[data-page="customer"] .brand-name {
+  color: #d4af37 !important;
+  font-size: 32px !important;
+  font-weight: bold !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+body[data-page="customer"] .tag {
+  color: #ffffff !important;
+  visibility: visible !important;
+  display: block !important;
+}
+  /* FINAL HEADER TEXT COLORS - ALL PAGES */
+
+body[data-page] .brand-name {
+  color: #D4AF37 !important;
+}
+
+body[data-page] .tag {
+  color: #FFFFFF !important;
+}
+  /* SERAH DESIGN - CENTER GOLD HEADER LINE */
+
+header {
+  position: relative !important;
+  border-bottom: none !important;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #D4AF37 50%,
+    transparent 100%
+  );
+}
+    /* =====================================
+   SERAH DESIGN - LUXURY CUSTOMER PAGE
+===================================== */
+
+body[data-page="customer"] {
+  background: #fffaf5 !important;
+  color: #563342 !important;
+}
+
+body[data-page="customer"] #shop {
+  background: linear-gradient(180deg, #fffaf5, #f9e9e8) !important;
+  padding: 28px 4% 50px !important;
+  min-height: 100vh;
+}
+
+body[data-page="customer"] #shop h2 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: clamp(27px, 4vw, 38px) !important;
+  text-align: center !important;
+  letter-spacing: 2px;
+  margin: 28px 0 !important;
+}
+
+body[data-page="customer"] #products {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 1400px;
+  margin: 25px auto !important;
+}
+
+body[data-page="customer"] #products .card {
+  background: #fff !important;
+  border: 1px solid #ead4d5 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 0 5px 18px rgba(86, 51, 66, .09) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body[data-page="customer"] #products .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(86, 51, 66, .15) !important;
+}
+
+body[data-page="customer"] #products .card > img {
+  width: 100% !important;
+  height: 270px !important;
+  object-fit: contain !important;
+  background: #fff8f7 !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+}
+
+body[data-page="customer"] #products .card .info {
+  background: #fff !important;
+  color: #563342 !important;
+  padding: 15px !important;
+  min-height: 185px !important;
+  text-align: center !important;
+}
+
+body[data-page="customer"] #products .card .info h3 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: 17px !important;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #9a5268 !important;
+  font-size: 21px !important;
+  font-weight: bold !important;
+}
+
+body[data-page="customer"] #products .card .order {
+  background: linear-gradient(135deg, #754255, #a9687c) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 11px 22px !important;
+}
+
+body[data-page="customer"] #products .card .order:hover {
+  background: #563342 !important;
+}
+
+body[data-page="customer"] #shop button {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  body[data-page="customer"] #shop {
+    padding: 20px 12px 35px !important;
+  }
+
+  body[data-page="customer"] #products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  body[data-page="customer"] #products .card > img {
+    height: 205px !important;
+  }
+
+  body[data-page="customer"] #products .card .info {
+    padding: 10px !important;
+    min-height: 170px !important;
+  }
+
+  body[data-page="customer"] #products .card .info h3 {
+    font-size: 14px !important;
+  }
+
+  body[data-page="customer"] #products .card .price {
+    font-size: 18px !important;
+  }
+}
+    /* SERAH DESIGN - LUXURY HERO BANNER */
+
+body[data-page="customer"] .customer-hero {
+  background: linear-gradient(135deg, #572337, #8e5368, #bd8790);
+  color: #fffaf3;
+  text-align: center;
+  padding: 48px 20px;
+  border-radius: 22px;
+  margin: 25px auto 35px;
+  max-width: 1100px;
+  box-shadow: 0 10px 28px rgba(87,35,55,.18);
+}
+
+body[data-page="customer"] .hero-small {
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+body[data-page="customer"] .customer-hero h1 {
+  color: #f2d58a;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 6vw, 55px);
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+
+body[data-page="customer"] .hero-tagline {
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+body[data-page="customer"] .hero-message {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 22px 0;
+}
+
+body[data-page="customer"] .customer-hero button {
+  background: #f2d58a;
+  color: #572337;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-weight: bold;
+}
+
+/* CATEGORY MENU */
+
+body[data-page="customer"] .customer-categories {
+  text-align: center;
+  margin: 35px auto;
+}
+
+body[data-page="customer"] .customer-categories h2 {
+  font-family: Georgia, serif;
+  color: #633447;
+  letter-spacing: 2px;
+}
+
+body[data-page="customer"] .category-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px auto;
+}
+
+body[data-page="customer"] .category-buttons button {
+  background: #fff;
+  color: #754255;
+  border: 1px solid #d9b7b9;
+  border-radius: 28px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+body[data-page="customer"] .category-buttons button:hover {
+  background: #754255;
+  color: white;
+  transform: translateY(-3px);
+}
+
+@media(max-width:600px) {
+  body[data-page="customer"] .customer-hero {
+    padding: 35px 14px;
+  }
+
+  body[data-page="customer"] .category-buttons {
+    gap: 8px;
+  }
+
+  body[data-page="customer"] .category-buttons button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+}
+    /* HERO BANNER - TEXT VISIBILITY FIX */
+
+body[data-page="customer"] .customer-hero .hero-small {
+  color: #fff3e4 !important;
+}
+
+body[data-page="customer"] .customer-hero h1 {
+  color: #f2d58a !important;
+}
+
+body[data-page="customer"] .customer-hero .hero-tagline {
+  color: #ffffff !important;
+}
+
+body[data-page="customer"] .customer-hero .hero-message {
+  color: #ffffff !important;
+}
+
+body[data-page="customer"] .customer-hero button {
+  color: #572337 !important;
+  background: #f2d58a !important;
+}
+    /* SERAH DESIGN - PREMIUM PRODUCT CARDS */
+
+body[data-page="customer"] #products {
+  align-items: stretch !important;
+}
+
+body[data-page="customer"] #products .card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  border: 1px solid #ead2d5 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: 0 7px 20px rgba(87,35,55,.10) !important;
+}
+
+body[data-page="customer"] #products .card > img {
+  width: 100% !important;
+  height: 285px !important;
+  object-fit: contain !important;
+  background: #fff8f7 !important;
+  padding: 8px !important;
+  transition: transform .35s ease;
+}
+
+body[data-page="customer"] #products .card:hover > img {
+  transform: scale(1.03);
+}
+
+body[data-page="customer"] #products .card .info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 16px 12px !important;
+  text-align: center !important;
+  min-height: 190px !important;
+}
+
+body[data-page="customer"] #products .card .info h3 {
+  color: #633447 !important;
+  font-family: Georgia, serif !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  min-height: 48px !important;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #a05b70 !important;
+  font-size: 22px !important;
+  font-weight: bold !important;
+  margin: 10px 0 !important;
+}
+
+body[data-page="customer"] #products .card .order {
+  display: inline-block !important;
+  margin: auto auto 5px !important;
+  padding: 12px 22px !important;
+  background: linear-gradient(135deg,#633447,#a9687c) !important;
+  color: #ffffff !important;
+  border-radius: 30px !important;
+  font-weight: bold !important;
+  text-decoration: none !important;
+  border: none !important;
+}
+
+body[data-page="customer"] #products .card .order:hover {
+  background: #44202f !important;
+}
+
+@media(max-width:600px) {
+  body[data-page="customer"] #products .card > img {
+    height: 210px !important;
+  }
+
+  body[data-page="customer"] #products .card .info {
+    padding: 11px 7px !important;
+    min-height: 175px !important;
+  }
+
+  body[data-page="customer"] #products .card .info h3 {
+    font-size: 14px !important;
+  }
+
+  body[data-page="customer"] #products .card .price {
+    font-size: 19px !important;
+  }
+
+  body[data-page="customer"] #products .card .order {
+    padding: 10px 13px !important;
+    font-size: 12px !important;
+  }
+}
+    /* SERAH DESIGN - RUPEE SYMBOL */
+
+body[data-page="customer"] #products .card .price::before {
+  content: "₹";
+  margin-right: 2px;
+}
+
+body[data-page="customer"] #productModalPrice::before {
+  content: "₹";
+  margin-right: 2px;
+}
+    /* SERAH DESIGN - PREMIUM PRODUCT CARDS */
+
+body[data-page="customer"] #products .card {
+  background: #fff !important;
+  border: 1px solid #efd5dc !important;
+  border-radius: 22px !important;
+  padding: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 7px 22px rgba(112, 48, 72, 0.10) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body[data-page="customer"] #products .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(112, 48, 72, 0.18) !important;
+}
+
+body[data-page="customer"] #products .card > img {
+  height: 250px !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  background: #fff7f8 !important;
+  border-radius: 16px !important;
+  padding: 7px !important;
+  box-sizing: border-box;
+}
+
+body[data-page="customer"] #products .card .info {
+  padding: 12px 7px !important;
+}
+
+body[data-page="customer"] #products .card .info > b {
+  color: #633348 !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+body[data-page="customer"] #products .card .price {
+  color: #ad526e !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  margin: 10px 0 !important;
+}
+    body[data-page="customer"] #products .card .order {
+  display: block !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  padding: 13px 5px !important;
+  border-radius: 30px !important;
+  background: linear-gradient(135deg, #71384f, #ad637d) !important;
+  color: white !important;
+}
+    /* SERAH DESIGN - GALLERY NAVIGATION */
+
+.product-photo-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.product-photo-navigation button {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 25px;
+  background: #713348;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.product-photo-navigation button:hover {
+  background: #c49a45;
+  transform: translateY(-2px);
+}
+
+/* SERAH DESIGN VIDEO GALLERY */
+#videoGallery{padding:58px 5%;margin:34px auto 10px;max-width:1250px;text-align:center;background:linear-gradient(135deg,#fff8f5,#f4e5e9,#fffaf0);border:1px solid #dfc49a;border-radius:24px}
+#videoGallery .video-kicker{color:#a77c42;letter-spacing:4px;font-size:11px;font-weight:bold}
+#videoGallery h2{color:#572337;font-family:Georgia,serif;font-size:clamp(28px,4vw,42px);margin:12px 0}
+#videoGallery .video-subtitle{color:#765c63;line-height:1.7;margin:0 auto 28px}
+.video-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1050px;margin:auto}
+.video-gallery-card{background:#fff;border:1px solid #ead6d0;border-radius:17px;padding:10px;box-shadow:0 8px 24px rgba(75,35,48,.10);overflow:hidden}
+.video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#24101f;border-radius:11px;overflow:hidden}
+.video-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-gallery-card h3{font:19px Georgia,serif;color:#572337;margin:13px 5px 8px}
+.video-empty{padding:25px;background:#fff;border:1px dashed #c9a995;border-radius:14px;color:#765c63}
+.video-admin-form{display:grid;grid-template-columns:1fr 1.5fr auto;gap:10px;margin:12px 0 18px}
+.video-admin-form input{min-width:0;padding:12px;border:1px solid #d8bdc5;border-radius:9px;font:inherit;background:#fffaf5;color:#38252c}
+.video-admin-form button{padding:12px 17px;border:0;border-radius:22px;background:#5a1830;color:#fff;cursor:pointer;font-weight:bold}
+.video-admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ead6d0}
+.video-admin-item button{padding:8px 13px;border:0;border-radius:18px;background:#9e3346;color:#fff;cursor:pointer}
+@media(max-width:650px){#videoGallery{padding:38px 14px}.video-gallery-grid{grid-template-columns:1fr}.video-admin-form{grid-template-columns:1fr}.video-admin-form button{width:100%}}
+
+</style>
+<script>
+/* Preserve Netlify's recovery token before the Identity widget initializes. */
+(function(){
+  try {
+    var hash = window.location.hash || '';
+    var match = hash.match(/(?:^|[#&])recovery_token=([^&]+)/);
+    if (match) {
+      window.__serahRecoveryToken = decodeURIComponent(match[1]);
+      window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2DRCNSBFCY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2DRCNSBFCY');
+</script>
+</head><body data-theme="pink" data-page="home">
+<header><div class="brand-wrap"><img class="logo" src="serah_design_final.png" alt="SERAH DESIGN logo"><div class="brand-name">SERAH DESIGN</div><div class="tag">MODEST FASHION • EVERYDAY ELEGANCE</div></div></header>
+<nav class="main-nav">
+
+  <a href="#" onclick="showPage('home'); return false;">HOME</a>
+  <a href="#" onclick="showPage('customer','All'); return false;">SHOP</a>
+  <a href="#" onclick="showPage('customer','New Arrivals'); return false;">NEW ARRIVALS</a>
+  <a href="#" onclick="showPage('about'); return false;">ABOUT</a>
+  <a href="#" onclick="showPage('contact'); return false;">CONTACT</a>
+  <a href="https://wa.me/919633332292" target="_blank">WHATSAPP ORDER</a>
+
+</nav>
+  <main>
+<section id="home">
+<div class="home-shell">
+  <div class="home-intro">
+    <span class="home-kicker">WELCOME TO SERAH DESIGN</span>
+    <h1 style="color:#d4af37 !important;">Elegance in Every <em style="color:#d4af37 !important;">Thread</em></h1>
+    <div class="gold-line"></div>
+    <p>Your little destination for stylish and comfortable fashion. Discover beautiful designs and everyday elegance with SERAH DESIGN.</p>
+
+    <div class="home-actions">
+      
+      <button type="button" onclick="showPage('customer')">EXPLORE COLLECTION ↗</button>
+      <button type="button" class="secondary" onclick="showPage('admin')">Admin Login</button>
+    </div>
+    <div class="home-trust">
+      <span>✦ BEAUTY</span>
+      <span>✦ COMFORT</span>
+      <span>✦ ELEGANCE</span>
+    </div>
+  </div>
+  
+
+  <div class="home-visual premium-visual">
+    <div class="home-photo-main">
+     <img src="https://images.unsplash.com/photo-1788200587591-7af02902fed0?auto=format&fit=crop&w=1000&q=90" alt="SERAH DESIGN Fashion Model">
+    </div>
+    <div class="home-photo-small">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=90" alt="Elegant fashion">
+    </div>
+    <div class="home-stamp">STYLE<br><b>WITH GRACE</b></div>
+  </div>
+</div>
+
+<div class="home-bottom">
+  <span>YOUR LITTLE DESTINATION FOR STYLE</span>
+  <a href="https://wa.me/919633332292">ORDER ON WHATSAPP · +91 96333 32292</a>
+</div>
+<section class="featured-collection">
+  <div class="collection-heading">
+    <span>CURATED WITH LOVE</span>
+    <h2>Explore Our Collection</h2>
+    <p>Find your style. Feel beautiful. Be confident.</p>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1788200587591-7af02902fed0?auto=format&fit=crop&w=700&q=85" alt="Elegant Kurti">
+      <h3>Elegant Kurtis</h3>
+
+    </div>
+
+    <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="Beautiful Dresses">
+      <h3>Beautiful Dresses</h3>
+  
+    </div>
+
+    <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" alt="Modest Fashion">
+      <h3>Modest Fashion</h3>
+      
+    </div>
+  </div>
+</section>
+ 
+<section class="shop-by-category">
+  <h2>SHOP BY CATEGORY</h2>
+  <p>Explore our beautiful collections</p>
+
+  <div class="category-container">
+    <div class="category-box" onclick="showPage('customer','New Arrivals')">
+      <span>✨</span>
+      <h3>NEW ARRIVALS</h3>
+    </div>
+
+    <div class="category-box" onclick="showPage('customer','Kurtis')">
+      <span>👗</span>
+      <h3>KURTIS</h3>
+    </div>
+
+    <div class="category-box" onclick="showPage('customer','Co-ord Sets')">
+      <span>🌸</span>
+      <h3>CO-ORD SETS</h3>
+    </div>
+
+    <div class="category-box" onclick="showPage('customer','Abayas')">
+      <span>🧕</span>
+      <h3>ABAYAS</h3>
+    </div>
+
+    <div class="category-box" onclick="showPage('customer','Dresses')">
+      <span>💖</span>
+      <h3>DRESSES</h3>
+    </div>
+
+    <div class="category-box" onclick="showPage('customer','All')">
+      <span>🛍️</span>
+      <h3>VIEW ALL</h3>
+    </div>
+  </div>
+  </section>
+
+
+<section id="videoGallery" aria-labelledby="videoGalleryTitle">
+  <span class="video-kicker">A LITTLE LOOK INTO OUR WORLD</span>
+  <h2 id="videoGalleryTitle">WATCH OUR COLLECTION</h2>
+  <p class="video-subtitle">See the beauty, details and elegance of our latest styles ♡</p>
+  <div id="videoGalleryGrid" class="video-gallery-grid">
+    <p class="video-empty">Our fashion videos will appear here soon. Stay tuned! 🌸</p>
+  </div>
+</section>
+
+</section>
+    <section id="shop" class="info-section">
+
+  <div style="text-align:left; margin:10px 0 20px;">
+    <button type="button"
+      onclick="showPage('home')"
+      style="padding:11px 20px; border:1px solid #c9a995; border-radius:25px; background:#a85f70; color:white; cursor:pointer;">
+      🏠 BACK TO HOME
+    </button>
+  </div>
+
+  <!-- LUXURY WELCOME BANNER -->
+  <div class="customer-hero">
+    <p class="hero-small">WELCOME TO</p>
+    <h1>SERAH DESIGN</h1>
+    <p class="hero-tagline">MODest FASHION • EVERYDAY ELEGANCE</p>
+    <p class="hero-message">
+      Discover elegance in every thread ♡
+    </p>
+    <button type="button" onclick="showPage('customer','All')">
+      EXPLORE COLLECTION
+    </button>
+  </div>
+
+  <!-- CATEGORY MENU -->
+  <div class="customer-categories">
+    <h2>SHOP BY CATEGORY</h2>
+
+    <div class="category-buttons">
+      <button onclick="showPage('customer','All')">🛍️ VIEW ALL</button>
+      <button onclick="showPage('customer','Abaya')">🌸 ABAYAS</button>
+      <button onclick="showPage('customer','Kurti & Tops')">👗 KURTIS & TOPS</button>
+      <button onclick="showPage('customer','Nighty')">🌷 NIGHTWEAR</button>
+      <button onclick="showPage('customer','Coordinate Sets')">✨ CO-ORD SETS</button>
+      <button onclick="showPage('customer','New Arrivals')">💖 NEW ARRIVALS</button>
+    </div>
+  </div>
+
+  <h2>OUR COLLECTION</h2>
+  <div id="products" class="grid"></div>
+
+</section>
+    <!-- PRODUCT PHOTO GALLERY -->
+<div id="productModal" class="product-modal">
+  <div class="product-modal-box">
+    <button type="button" class="product-modal-close" onclick="closeProduct()">×</button>
+
+    <img id="productModalImage" class="product-gallery-main" src="" alt="Dress photo">
+
+    <div id="productModalThumbs" class="product-thumbs"></div>
+
+    <h2 id="productModalName"></h2>
+    <p id="productModalCategory"></p>
+    <p id="productModalPrice" class="product-modal-price"></p>
+    <p id="productModalSize" class="product-modal-size"></p>
+
+    <a id="productModalOrder" class="order" href="#" target="_blank">
+      Order on WhatsApp
+    </a>
+  </div>
+</div>
+<section id="contact" class="info-section premium-contact">
+  <h2>GET IN TOUCH</h2>
+  <p>We would love to hear from you! ❤️</p>
+  <p>For orders, enquiries and support, connect with Serah Designs.</p>
+
+  <div class="contact-cards">
+    <a href="https://wa.me/919633332292" target="_blank">
+      💬 <strong>WhatsApp</strong>
+      <span>Chat with us</span>
+    </a>
+
+    <a href="https://www.instagram.com/serah_designz/" target="_blank">
+      📸 <strong>Instagram</strong>
+      <span>Follow our collection</span>
+    </a>
+
+    <a href="https://www.facebook.com/share/1FWk81msmb/" target="_blank">
+      🌸 <strong>Facebook</strong>
+      <span>Visit our page</span>
+    </a>
+
+    <a href="mailto:jubinantony2023@gmail.com">
+      ✉️ <strong>Email</strong>
+      <span>Send us an enquiry</span>
+    </a>
+  </div>
+</section>
+
+
+</main>
+   <section id="about" class="info-section">
+     <div class="page-back" style="text-align:left; margin:10px 0 20px 10px;">
+  <button type="button" onclick="showPage('home')">← Back to Home</button>
+</div>
+     <div class="page-back">
+  
+  <div class="about-premium">
+    
+    <span class="home-kicker">THE HEART BEHIND OUR BRAND</span>
+    <h2>OUR STORY <span>♡</span></h2>
+    <div class="gold-line"></div>
+
+    <img
+      src="Serah%20Design%20Customer%20Welcome.png"
+      alt="Serah and Steve - SERAH DESIGN"
+      style="width:100%; max-width:650px; display:block; margin:25px auto; border-radius:18px;"
+    >
+
+    <h3>Meet Serah & Steve</h3>
+    <div class="founder-names">SERAH & STEVE</div>
+
+    <p>
+      Welcome to SERAH DESIGN! ❤️
+      Every beautiful dream begins with love and inspiration.
+      Serah and Steve are the two special hearts behind this journey.
+      Their names, love and inspiration are the soul of SERAH DESIGN.
+      We are happy to welcome you to our little world of fashion.
+      Thank you for being a part of our journey!
+    </p>
+
+    <h3>With Love, SERAH DESIGN 🌸</h3>
+  </div>
+<div class="page-back" id="customerBack" style="text-align:center; margin:15px;">
+  <button type="button" onclick="showPage('home')">🏠 BACK TO HOME</button>
+</div>
+<div class="hero"><h1>Elegance in Every Thread</h1><p>Discover beautiful styles for every moment.<br>Fresh arrivals • Lovely designs • Quality you’ll love</p><a class="btn" href="#shop">Explore Collection</a></div>
+
+</div>
+     </section>
+     <section id="manage">
+<div id="ownerLoginBox" class="admin-panel">
+<h2>OWNER LOGIN</h2>
+<p style="text-align:center">SERAH DESIGN management is for the owner only.</p>
+<div style="max-width:420px;margin:auto;text-align:center">
+<button type="button" id="ownerLoginButton" class="btn" style="border:0;cursor:pointer">Owner Login</button>
+<p id="ownerStatus" class="admin-note">Please sign in with your invited Netlify Identity email and password.</p>
+</div>
+</div>
+<div class="admin-panel" id="adminPanel" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0">ADD NEW DRESS</h2>
+<button type="button" id="ownerLogout" class="admin-tools">Logout</button>
+</div>
+<p style="text-align:center">Add your dress photo, name, category, price and size.</p>
+<div style="margin:18px 0 22px;padding:16px;border:1px solid var(--gold);border-radius:12px;background:#fffaf5;text-align:center">
+  <h3 style="margin:0 0 8px;color:var(--accent)">WEBSITE VISITOR ANALYTICS</h3>
+  <p class="admin-note" style="margin:0 0 12px">Check your New Users and Returning Users in Google Analytics.</p>
+  <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-block;text-decoration:none;border:0">📊 VIEW CUSTOMER ANALYTICS</a>
+</div>
+<form id="addProductForm" class="admin-form">
+<input id="dressName" type="text" placeholder="Dress name" required>
+<select id="dressCategory" required>
+<option value="">Choose category</option><option>Abaya</option><option>Kurti & Tops</option><option>Nighty</option><option>Coordinate Sets</option><option>New Arrivals</option>
+</select>
+<input id="dressPrice" type="text" placeholder="Price (e.g. ₹999)" required>
+<input id="dressSize" type="text" placeholder="Available sizes (e.g. M, L, XL)">
+<input id="dressPhoto" type="file" accept="image/*" required>
+<p class="admin-note" style="grid-column:1/-1;margin:0">Select one dress photo only. Original photo size up to 10 MB; it will be compressed automatically.</p>
+<button type="submit">＋ Add Dress</button>
+</form>
+<div id="photoPreview" class="admin-preview" style="display:none;max-height:none;gap:8px;flex-wrap:wrap"></div>
+  <h3 style="margin-top:24px;color:var(--accent)">VIDEO GALLERY</h3>
+<div style="padding:15px;border:1px solid var(--gold);border-radius:12px;background:#fffaf5">
+  <p class="admin-note">Paste a YouTube video link and give it a short title. It will appear in the Video Gallery on the Home page in this browser.</p>
+  <form id="addVideoForm" class="video-admin-form">
+    <input id="videoTitle" type="text" placeholder="Video title (e.g. New Arrivals)" maxlength="70" required>
+    <input id="videoUrl" type="url" placeholder="Paste YouTube video link" required>
+    <button type="submit">＋ Add Video</button>
+  </form>
+  <div id="adminVideoList" class="admin-note" aria-live="polite"></div>
+</div>
+
+<h3 style="margin-top:24px;color:var(--accent)">WEBSITE LOGO</h3>
+<div style="padding:15px;border:1px solid var(--gold);border-radius:12px">
+  <img id="adminLogoPreview" src="serah_design_logo%20(1).png"
+       style="width:160px;height:100px;object-fit:contain;display:block;margin-bottom:12px">
+  <input type="file" id="logoUpload" accept="image/*">
+  <button type="button" onclick="saveWebsiteLogo()">Save Logo</button>
+</div>
+<h3 style="margin-top:24px;color:var(--accent)">PRODUCT PUBLISHING</h3>
+<div id="adminProductList" class="admin-note" aria-live="polite"></div>
+<div class="admin-tools">
+<button type="button" id="exportProducts">Download Product Backup</button>
+<button type="button" id="importProducts">Restore Product Backup</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+</div>
+<p class="admin-note"><b>Important:</b> Product changes are saved in this browser on this device only. Draft dresses stay hidden from the customer page on this device until you press Publish. This simple version does not sync changes to other phones or visitors; shared online publishing needs an online database.</p>
+</div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p class="contact-intro">
+    We'd love to hear from you! ❤️
+    Connect with SERAH DESIGN for orders and enquiries.
+  </p>
+
+  <div class="contact-details">
+    <a href="https://wa.me/919633332292" target="_blank">
+      💬 WhatsApp Order & Enquiries
+      <span>+91 96333 32292</span>
+    </a>
+
+    <a href="https://www.instagram.com/serah_design/" target="_blank">
+      📸 Follow us on Instagram
+    </a>
+
+    <a href="https://www.facebook.com/" target="_blank">
+      💗 Follow us on Facebook
+    </a>
+
+    <a href="mailto:">
+      ✉️ Email Us
+    </a>
+  </div>
+
+  <p class="contact-thanks">
+    Thank you for choosing SERAH DESIGN! 🌸
+  </p>
+</section>
+
+<footer>© SERAH DESIGN • Thank you for shopping with us ❤️</footer>
+
+
+<script>
+function showPage(page, category='All'){
+  console.log("showPage working:", page);
+
+  document.body.dataset.page = page;
+
+  if(page === 'customer'){
+    if(typeof show === 'function'){
+      show(category);
+    }
+  }
+
+  if(page === 'admin'){
+    if(typeof renderAdminProducts === 'function'){
+      renderAdminProducts();
+    }
+    if(typeof renderAdminVideos === 'function'){
+      renderAdminVideos();
+    }
+  }
+
+  if(page === 'home' && typeof renderVideoGallery === 'function'){
+    renderVideoGallery();
+  }
+
+  if(page === 'contact'){
+    document.body.dataset.page = 'contact';
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+</script>
+  <script>
+document.body.dataset.page='home';
+
+function setTheme(t){document.body.dataset.theme=t;try{localStorage.setItem('serahTheme',t)}catch(e){}}
+try{let t=localStorage.getItem('serahTheme');if(t)setTheme(t)}catch(e){}
+const defaultItems=[
+['Elegant Nida Abaya','Abaya','₹1,299','https://images.unsplash.com/photo-1585487000160-6ebcf75eea1a?auto=format&fit=crop&w=700&q=80','Please confirm size availability on WhatsApp','sample-1'],
+['Printed Everyday Kurti','Kurti & Tops','₹699','https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80','Please confirm size availability on WhatsApp','sample-2'],
+['Comfort Nighty','Nighty','₹599','https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80','Please confirm size availability on WhatsApp','sample-3'],
+['Cotton Coordinate Set','Coordinate Sets','₹1,099','https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80','Please confirm size availability on WhatsApp','sample-4'],
+['New Season Style','New Arrivals','₹899','https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80','Please confirm size availability on WhatsApp','sample-5']
+];
+let items=defaultItems.slice();
+try{const saved=localStorage.getItem('serahProducts');if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))items=parsed;}}catch(e){}
+function saveItems(){try{localStorage.setItem('serahProducts',JSON.stringify(items));}catch(e){alert('Storage is full. Please use smaller photos.');}}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function formatPrice(value){
+  const amount = Number(String(value).replace(/,/g,''));
+  return Number.isFinite(amount)
+    ? amount.toLocaleString('en-IN')
+    : safeText(value);
+}
+    
+    
+function show(c='All'){
+  const visibleItems = items.filter(x =>
+    document.body.dataset.page !== 'customer' || x[7] !== 'draft'
+  );
+
+  const filtered = visibleItems.filter(x =>
+    c === 'All' || x[1] === c
+  );
+
+  const backButton = document.getElementById('customerBack');
+
+  if(backButton){
+    backButton.style.display =
+      document.body.dataset.page === 'customer' ? 'block' : 'none';
+  }
+
+  document.getElementById('products').innerHTML = filtered.map(x => {
+
+    const id = String(x[5] || '').replace(/'/g, '');
+    const name = safeText(x[0]);
+    const code = safeText(x[8] || 'Code pending');
+    const message = 'Hi SERAH DESIGN! I would like to see more photos of this dress. Product Code: ' + (x[8] || 'Not assigned') + '. Dress: ' + x[0];
+    const orderMessage = 'Hi SERAH DESIGN! I would like to order this dress. Product Code: ' + (x[8] || 'Not assigned') + '. Dress: ' + x[0];
+
+    return `<article class="card">
+      <img src="${x[3]}" alt="${name}"
+        style="width:100%;height:280px;object-fit:cover;cursor:pointer"
+        onclick="openProduct('${id}')">
+
+      <div class="info">
+        <b>${name}</b>
+
+        <div class="small">${safeText(x[1])}</div>
+
+        <p class="price">${formatPrice(x[2])}</p>
+
+        <div class="small">
+          Product Code: <b>${code}</b>
+        </div>
+
+        <div class="small">
+          ${safeText(x[4] || 'Please confirm size availability on WhatsApp')}
+        </div>
+
+        <a class="order" target="_blank" rel="noopener"
+          href="https://wa.me/919633332292?text=${encodeURIComponent(message)}">
+          MORE PHOTOS ON WHATSAPP
+        </a>
+
+        <a class="order" target="_blank" rel="noopener"
+          href="https://wa.me/919633332292?text=${encodeURIComponent(orderMessage)}">
+          ORDER ON WHATSAPP
+        </a>
+
+        <button class="delete-product"
+          onclick="deleteProduct('${id}')">Delete</button>
+      </div>
+    </article>`;
+  }).join('') || '<p style="text-align:center">No published dresses yet.</p>';
+
+  renderAdminProducts();
+}
+function saveWebsiteLogo(){
+  const fileInput = document.getElementById('logoUpload');
+  const file = fileInput.files[0];
+
+  if(!file){
+    alert('Please select a logo image first.');
+    return;
+  }
+
+  if(!file.type.startsWith('image/')){
+    alert('Please select an image file.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    try{
+      localStorage.setItem('serahWebsiteLogo', e.target.result);
+
+      document.querySelectorAll('.logo').forEach(img => {
+        img.src = e.target.result;
+      });
+
+      document.getElementById('adminLogoPreview').src = e.target.result;
+
+      alert('Logo saved successfully!');
+    }catch(error){
+      alert('Logo file is too large. Please choose a smaller image.');
+    }
+  };
+
+  reader.readAsDataURL(file);
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  const savedLogo = localStorage.getItem('serahWebsiteLogo');
+
+  if(savedLogo){
+    document.querySelectorAll('.logo').forEach(img => {
+      img.src = savedLogo;
+    });
+
+    const preview = document.getElementById('adminLogoPreview');
+    if(preview) preview.src = savedLogo;
+  }
+});
+    function deleteProduct(id){
+  const product = items.find(x => String(x[5] || '') === String(id));
+  if(!product) return;
+
+  if(!confirm('Are you sure you want to delete this dress?')) return;
+
+  items = items.filter(x => String(x[5] || '') !== String(id));
+
+  saveItems();
+  show();
+
+  alert('Dress deleted successfully!');
+}
+function renderAdminProducts(){
+ const box=document.getElementById('adminProductList');
+ if(!box)return;
+   const total=items.length;
+ const drafts=items.filter(x=>x[7]==='draft').length;
+ const published=total-drafts;
+
+ box.innerHTML=`
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+   <div style="background:#fff0e5;padding:15px;border-radius:12px;text-align:center">
+     <b>Total Dresses</b><h2>${total}</h2>
+   </div>
+   <div style="background:#e8f5e9;padding:15px;border-radius:12px;text-align:center">
+     <b>Published</b><h2>${published}</h2>
+   </div>
+   <div style="background:#fce4ec;padding:15px;border-radius:12px;text-align:center">
+     <b>Draft</b><h2>${drafts}</h2>
+   </div>
+ </div>`;
+ if(!items.length){box.innerHTML='<p>No dresses added yet.</p>';return;}
+ box.innerHTML=items.map(x=>{
+   const draft=x[7]==='draft';
+   const id=String(x[5]||'').replace(/[^a-zA-Z0-9_-]/g,'');
+   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--gold)">
+     <span><b>${safeText(x[0])}</b> · ${safeText(x[2])}<br><small>${draft?'DRAFT — customers cannot see this':'PUBLISHED — visible on customer page'}</small></span>
+     <span style="display:flex;gap:7px;flex-wrap:wrap">
+       <button type="button" onclick="editProduct('${id}')">Edit</button>
+       <button type="button" onclick="changeProductPhoto('${id}')">Change Photo</button>
+       <button type="button" onclick="togglePublish('${id}')">${draft?'Publish':'Unpublish'}</button>
+       <button type="button" onclick="deleteProduct('${id}')">Delete</button>
+     </span></div>`;
+ }).join('');
+}
+
+
+function editProduct(id){
+ const product=items.find(x=>String(x[5]||'')===String(id));
+ if(!product)return;
+ const name=prompt('Dress name:',product[0]||'');
+ if(name===null)return;
+ const category=prompt('Category:',product[1]||'');
+ if(category===null)return;
+ const price=prompt('Price:',product[2]||'');
+ if(price===null)return;
+ const details=prompt('Size / Details:',product[4]||'');
+ if(details===null)return;
+ product[0]=name.trim()||product[0];
+ product[1]=category.trim()||product[1];
+ product[2]=price.trim();
+ product[4]=details.trim();
+ saveItems();
+ show();
+ alert('Product details updated successfully.');
+}
+
+
+function compressDressPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    image.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+
+      let width = image.naturalWidth || image.width;
+      let height = image.naturalHeight || image.height;
+      const maxDimension = 1500;
+
+      if (width > maxDimension || height > maxDimension) {
+        const scale = Math.min(maxDimension / width, maxDimension / height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (!ctx) {
+        reject(new Error('Photo compression is not supported by this browser.'));
+        return;
+      }
+
+      let dataUrl = '';
+      let quality = 0.78;
+
+      // Reduce dimensions and quality until the stored image is reasonably small.
+      for (let attempt = 0; attempt < 12; attempt++) {
+        canvas.width = width;
+        canvas.height = height;
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(image, 0, 0, width, height);
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+        if (dataUrl.length <= 850000) break;
+
+        if (quality > 0.48) {
+          quality = Math.max(0.45, quality - 0.10);
+        } else {
+          width = Math.max(500, Math.round(width * 0.82));
+          height = Math.max(500, Math.round(height * 0.82));
+          quality = 0.65;
+        }
+      }
+
+      resolve(dataUrl);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Could not open this photo. Please choose another image.'));
+    };
+
+    image.src = objectUrl;
+  });
+}
+
+function changeProductPhoto(id) {
+  const product = items.find(x => String(x[5] || '') === String(id));
+  if (!product) return;
+
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'image/*';
+
+  picker.onchange = async () => {
+    const file = picker.files && picker.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file.');
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Please choose a photo under 10 MB.');
+      return;
+    }
+
+    try {
+      const newPhoto = await compressDressPhoto(file);
+      const oldPhoto = product[3];
+      const oldExtraPhotos = product[6];
+
+      product[3] = newPhoto;
+      product[6] = [];
+
+      try {
+        localStorage.setItem('serahProducts', JSON.stringify(items));
+      } catch (storageError) {
+        product[3] = oldPhoto;
+        product[6] = oldExtraPhotos;
+        throw storageError;
+      }
+
+      show();
+      alert('Dress photo updated successfully!');
+    } catch (error) {
+      alert('Could not save this photo. Browser storage may be full. Please try a smaller photo.');
+    }
+  };
+
+  picker.click();
+}
+
+document.getElementById('addProductForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const file = document.getElementById('dressPhoto').files[0];
+
+  if (!file) {
+    alert('Please select one dress photo.');
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image file.');
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert('Please choose a photo under 10 MB.');
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Compressing photo...';
+
+  try {
+    const photo = await compressDressPhoto(file);
+
+    const nextNumber = items.reduce((max, item) => {
+      const match = String(item[8] || '').match(/^SD(\d+)$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0) + 1;
+
+    const productCode = 'SD' + String(nextNumber).padStart(3, '0');
+
+    const newProduct = [
+      document.getElementById('dressName').value.trim(),
+      document.getElementById('dressCategory').value,
+      document.getElementById('dressPrice').value.trim(),
+      photo,
+      document.getElementById('dressSize').value.trim() ||
+        'Please confirm size availability on WhatsApp',
+      String(Date.now()),
+      [],
+      'draft',
+      productCode
+    ];
+
+    items.unshift(newProduct);
+
+    try {
+      localStorage.setItem('serahProducts', JSON.stringify(items));
+    } catch (storageError) {
+      items.shift();
+      throw storageError;
+    }
+
+    show();
+    form.reset();
+
+    const preview = document.getElementById('photoPreview');
+    if (preview) {
+      preview.style.display = 'none';
+      preview.innerHTML = '';
+    }
+
+    alert('Dress saved as DRAFT. Product Code: ' + productCode);
+
+  } catch (error) {
+    alert('Could not save photo. Browser storage may be full. Please try a smaller photo.');
+  } finally {
+    button.disabled = false;
+    button.textContent = '＋ Add Dress';
+  }
+});
+
+function togglePublish(id){
+ const product=items.find(x=>String(x[5]||'')===String(id));
+ if(!product)return;
+ product[7]=product[7]==='draft'?'published':'draft';
+ saveItems();show();
+}
+
+function openProduct(id){
+  const product = items.find(x => String(x[5] || '') === String(id));
+  if(!product) return;
+
+  const modal = document.getElementById('productModal');
+  const main = document.getElementById('productModalImage');
+  const thumbs = document.getElementById('productModalThumbs');
+
+  if(!modal || !main) return;
+
+  main.src = product[3];
+  main.alt = product[0] || 'Dress';
+
+  if(thumbs){
+    thumbs.innerHTML = '';
+    thumbs.style.display = 'none';
+  }
+
+  const navigation = document.getElementById('productPhotoNavigation');
+  if(navigation) navigation.style.display = 'none';
+
+  const name = document.getElementById('productModalName');
+  const category = document.getElementById('productModalCategory');
+  const price = document.getElementById('productModalPrice');
+  const size = document.getElementById('productModalSize');
+  const order = document.getElementById('productModalOrder');
+
+  if(name) name.textContent = product[0] || 'Dress';
+  if(category) category.textContent = product[1] || '';
+  if(price) price.textContent = '₹' + formatPrice(product[2]);
+  if(size) size.textContent = 'Size: ' + (product[4] || 'Please confirm size availability on WhatsApp');
+
+  if(order){
+    order.href = 'https://wa.me/919633332292?text=' +
+      encodeURIComponent('Hi SERAH DESIGN! I would like to order this dress. Product Code: ' + (product[8] || 'Not assigned') + '. Dress: ' + product[0]);
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProduct(){
+  const modal = document.getElementById('productModal');
+
+  if(modal){
+    modal.classList.remove('open');
+  }
+
+  document.body.style.overflow = '';
+}
+
+document.getElementById('exportProducts').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='serah-design-products-backup.json';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('importProducts').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',function(){
+ const f=this.files&&this.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw new Error();items=data;saveItems();show();alert('Product backup restored!');}catch(e){alert('This backup file is not valid.');}};r.readAsText(f);this.value='';
+});
+
+
+/* SERAH DESIGN VIDEO GALLERY: YouTube links saved in this browser */
+let serahVideos = [];
+try {
+  const savedVideos = localStorage.getItem('serahVideos');
+  if (savedVideos) {
+    const parsedVideos = JSON.parse(savedVideos);
+    if (Array.isArray(parsedVideos)) serahVideos = parsedVideos;
+  }
+} catch (error) {
+  serahVideos = [];
+}
+
+function saveSerahVideos() {
+  try {
+    localStorage.setItem('serahVideos', JSON.stringify(serahVideos));
+    return true;
+  } catch (error) {
+    alert('Could not save the video list in this browser.');
+    return false;
+  }
+}
+
+function getYouTubeId(link) {
+  try {
+    const url = new URL(link);
+    let id = '';
+    if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) {
+      id = url.pathname.split('/').filter(Boolean)[0] || '';
+    } else if (url.hostname.includes('youtube.com')) {
+      if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+      else if (/^\/(embed|shorts)\//.test(url.pathname)) id = url.pathname.split('/')[2] || '';
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
+  } catch (error) {
+    return '';
+  }
+}
+
+function renderVideoGallery() {
+  const grid = document.getElementById('videoGalleryGrid');
+  if (!grid) return;
+  if (!serahVideos.length) {
+    grid.innerHTML = '<p class="video-empty">Our fashion videos will appear here soon. Stay tuned! 🌸</p>';
+    return;
+  }
+  grid.innerHTML = serahVideos.map(video => {
+    const title = safeText(video.title || 'SERAH DESIGN Video');
+    const videoId = getYouTubeId(video.url || '');
+    if (!videoId) return '';
+    return `<article class="video-gallery-card">
+      <div class="video-frame-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h3>${title}</h3>
+    </article>`;
+  }).join('') || '<p class="video-empty">No valid videos to show yet.</p>';
+}
+
+function renderAdminVideos() {
+  const list = document.getElementById('adminVideoList');
+  if (!list) return;
+  if (!serahVideos.length) {
+    list.innerHTML = '<p>No videos added yet.</p>';
+    return;
+  }
+  list.innerHTML = serahVideos.map((video, index) => `
+    <div class="video-admin-item">
+      <span><b>${safeText(video.title || 'Untitled video')}</b><br><small>YouTube video</small></span>
+      <button type="button" onclick="deleteSerahVideo(${index})">Delete</button>
+    </div>`).join('');
+}
+
+function deleteSerahVideo(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= serahVideos.length) return;
+  if (!confirm('Delete this video from the gallery?')) return;
+  serahVideos.splice(index, 1);
+  if (saveSerahVideos()) {
+    renderAdminVideos();
+    renderVideoGallery();
+  }
+}
+
+const addVideoForm = document.getElementById('addVideoForm');
+if (addVideoForm) {
+  addVideoForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const title = document.getElementById('videoTitle').value.trim();
+    const url = document.getElementById('videoUrl').value.trim();
+    if (!title) {
+      alert('Please enter a video title.');
+      return;
+    }
+    if (!getYouTubeId(url)) {
+      alert('Please paste a valid YouTube video link. You can use a normal YouTube or youtu.be link.');
+      return;
+    }
+    serahVideos.unshift({ title, url });
+    if (saveSerahVideos()) {
+      addVideoForm.reset();
+      renderAdminVideos();
+      renderVideoGallery();
+      alert('Video added to the Home page gallery!');
+    } else {
+      serahVideos.shift();
+    }
+  });
+}
+
+
+renderVideoGallery();
+show();
+</script>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+(function(){
+  const loginBox = document.getElementById('ownerLoginBox');
+  const adminPanel = document.getElementById('adminPanel');
+  const status = document.getElementById('ownerStatus');
+  const loginButton = document.getElementById('ownerLoginButton');
+  const logoutButton = document.getElementById('ownerLogout');
+
+  
+  const OWNER_PIN = '8281';
+
+  function showSignedOut(){
+    loginBox.style.display = 'block';
+    adminPanel.style.display = 'none';
+    status.textContent = 'Please enter your owner PIN to continue.';
+  }
+
+  function showSignedIn(){
+    loginBox.style.display = 'none';
+    adminPanel.style.display = 'block';
+    if(typeof renderAdminVideos === 'function') renderAdminVideos();
+  }
+
+  loginButton.addEventListener('click', function(){
+    const enteredPin = prompt('Enter Admin PIN');
+
+    if(enteredPin === OWNER_PIN && OWNER_PIN !== 'YOUR_PIN'){
+      showSignedIn();
+    } else {
+      status.textContent = 'Incorrect PIN. Please try again.';
+    }
+  });
+
+  logoutButton.addEventListener('click', function(){
+    showSignedOut();
+  });
+
+  showSignedOut();
+})();
+</script>
+</body></html>
