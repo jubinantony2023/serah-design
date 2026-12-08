@@ -2362,6 +2362,25 @@ body[data-page="customer"] #products .card .price {
   background: #c49a45;
   transform: translateY(-2px);
 }
+
+/* SERAH DESIGN VIDEO GALLERY */
+#videoGallery{padding:58px 5%;margin:34px auto 10px;max-width:1250px;text-align:center;background:linear-gradient(135deg,#fff8f5,#f4e5e9,#fffaf0);border:1px solid #dfc49a;border-radius:24px}
+#videoGallery .video-kicker{color:#a77c42;letter-spacing:4px;font-size:11px;font-weight:bold}
+#videoGallery h2{color:#572337;font-family:Georgia,serif;font-size:clamp(28px,4vw,42px);margin:12px 0}
+#videoGallery .video-subtitle{color:#765c63;line-height:1.7;margin:0 auto 28px}
+.video-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1050px;margin:auto}
+.video-gallery-card{background:#fff;border:1px solid #ead6d0;border-radius:17px;padding:10px;box-shadow:0 8px 24px rgba(75,35,48,.10);overflow:hidden}
+.video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#24101f;border-radius:11px;overflow:hidden}
+.video-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-gallery-card h3{font:19px Georgia,serif;color:#572337;margin:13px 5px 8px}
+.video-empty{padding:25px;background:#fff;border:1px dashed #c9a995;border-radius:14px;color:#765c63}
+.video-admin-form{display:grid;grid-template-columns:1fr 1.5fr auto;gap:10px;margin:12px 0 18px}
+.video-admin-form input{min-width:0;padding:12px;border:1px solid #d8bdc5;border-radius:9px;font:inherit;background:#fffaf5;color:#38252c}
+.video-admin-form button{padding:12px 17px;border:0;border-radius:22px;background:#5a1830;color:#fff;cursor:pointer;font-weight:bold}
+.video-admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ead6d0}
+.video-admin-item button{padding:8px 13px;border:0;border-radius:18px;background:#9e3346;color:#fff;cursor:pointer}
+@media(max-width:650px){#videoGallery{padding:38px 14px}.video-gallery-grid{grid-template-columns:1fr}.video-admin-form{grid-template-columns:1fr}.video-admin-form button{width:100%}}
+
 </style>
 <script>
 /* Preserve Netlify's recovery token before the Identity widget initializes. */
@@ -2497,6 +2516,17 @@ body[data-page="customer"] #products .card .price {
     </div>
   </div>
   </section>
+
+
+<section id="videoGallery" aria-labelledby="videoGalleryTitle">
+  <span class="video-kicker">A LITTLE LOOK INTO OUR WORLD</span>
+  <h2 id="videoGalleryTitle">WATCH OUR COLLECTION</h2>
+  <p class="video-subtitle">See the beauty, details and elegance of our latest styles ♡</p>
+  <div id="videoGalleryGrid" class="video-gallery-grid">
+    <p class="video-empty">Our fashion videos will appear here soon. Stay tuned! 🌸</p>
+  </div>
+</section>
+
 </section>
     <section id="shop" class="info-section">
 
@@ -2654,7 +2684,18 @@ body[data-page="customer"] #products .card .price {
 <button type="submit">＋ Add Dress</button>
 </form>
 <div id="photoPreview" class="admin-preview" style="display:none;max-height:none;gap:8px;flex-wrap:wrap"></div>
-  <h3 style="margin-top:24px;color:var(--accent)">WEBSITE LOGO</h3>
+  <h3 style="margin-top:24px;color:var(--accent)">VIDEO GALLERY</h3>
+<div style="padding:15px;border:1px solid var(--gold);border-radius:12px;background:#fffaf5">
+  <p class="admin-note">Paste a YouTube video link and give it a short title. It will appear in the Video Gallery on the Home page in this browser.</p>
+  <form id="addVideoForm" class="video-admin-form">
+    <input id="videoTitle" type="text" placeholder="Video title (e.g. New Arrivals)" maxlength="70" required>
+    <input id="videoUrl" type="url" placeholder="Paste YouTube video link" required>
+    <button type="submit">＋ Add Video</button>
+  </form>
+  <div id="adminVideoList" class="admin-note" aria-live="polite"></div>
+</div>
+
+<h3 style="margin-top:24px;color:var(--accent)">WEBSITE LOGO</h3>
 <div style="padding:15px;border:1px solid var(--gold);border-radius:12px">
   <img id="adminLogoPreview" src="serah_design_logo%20(1).png"
        style="width:160px;height:100px;object-fit:contain;display:block;margin-bottom:12px">
@@ -2722,6 +2763,13 @@ function showPage(page, category='All'){
     if(typeof renderAdminProducts === 'function'){
       renderAdminProducts();
     }
+    if(typeof renderAdminVideos === 'function'){
+      renderAdminVideos();
+    }
+  }
+
+  if(page === 'home' && typeof renderVideoGallery === 'function'){
+    renderVideoGallery();
   }
 
   if(page === 'contact'){
@@ -3187,6 +3235,118 @@ document.getElementById('importFile').addEventListener('change',function(){
  const f=this.files&&this.files[0];if(!f)return;
  const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw new Error();items=data;saveItems();show();alert('Product backup restored!');}catch(e){alert('This backup file is not valid.');}};r.readAsText(f);this.value='';
 });
+
+
+/* SERAH DESIGN VIDEO GALLERY: YouTube links saved in this browser */
+let serahVideos = [];
+try {
+  const savedVideos = localStorage.getItem('serahVideos');
+  if (savedVideos) {
+    const parsedVideos = JSON.parse(savedVideos);
+    if (Array.isArray(parsedVideos)) serahVideos = parsedVideos;
+  }
+} catch (error) {
+  serahVideos = [];
+}
+
+function saveSerahVideos() {
+  try {
+    localStorage.setItem('serahVideos', JSON.stringify(serahVideos));
+    return true;
+  } catch (error) {
+    alert('Could not save the video list in this browser.');
+    return false;
+  }
+}
+
+function getYouTubeId(link) {
+  try {
+    const url = new URL(link);
+    let id = '';
+    if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) {
+      id = url.pathname.split('/').filter(Boolean)[0] || '';
+    } else if (url.hostname.includes('youtube.com')) {
+      if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+      else if (/^\/(embed|shorts)\//.test(url.pathname)) id = url.pathname.split('/')[2] || '';
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
+  } catch (error) {
+    return '';
+  }
+}
+
+function renderVideoGallery() {
+  const grid = document.getElementById('videoGalleryGrid');
+  if (!grid) return;
+  if (!serahVideos.length) {
+    grid.innerHTML = '<p class="video-empty">Our fashion videos will appear here soon. Stay tuned! 🌸</p>';
+    return;
+  }
+  grid.innerHTML = serahVideos.map(video => {
+    const title = safeText(video.title || 'SERAH DESIGN Video');
+    const videoId = getYouTubeId(video.url || '');
+    if (!videoId) return '';
+    return `<article class="video-gallery-card">
+      <div class="video-frame-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h3>${title}</h3>
+    </article>`;
+  }).join('') || '<p class="video-empty">No valid videos to show yet.</p>';
+}
+
+function renderAdminVideos() {
+  const list = document.getElementById('adminVideoList');
+  if (!list) return;
+  if (!serahVideos.length) {
+    list.innerHTML = '<p>No videos added yet.</p>';
+    return;
+  }
+  list.innerHTML = serahVideos.map((video, index) => `
+    <div class="video-admin-item">
+      <span><b>${safeText(video.title || 'Untitled video')}</b><br><small>YouTube video</small></span>
+      <button type="button" onclick="deleteSerahVideo(${index})">Delete</button>
+    </div>`).join('');
+}
+
+function deleteSerahVideo(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= serahVideos.length) return;
+  if (!confirm('Delete this video from the gallery?')) return;
+  serahVideos.splice(index, 1);
+  if (saveSerahVideos()) {
+    renderAdminVideos();
+    renderVideoGallery();
+  }
+}
+
+const addVideoForm = document.getElementById('addVideoForm');
+if (addVideoForm) {
+  addVideoForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const title = document.getElementById('videoTitle').value.trim();
+    const url = document.getElementById('videoUrl').value.trim();
+    if (!title) {
+      alert('Please enter a video title.');
+      return;
+    }
+    if (!getYouTubeId(url)) {
+      alert('Please paste a valid YouTube video link. You can use a normal YouTube or youtu.be link.');
+      return;
+    }
+    serahVideos.unshift({ title, url });
+    if (saveSerahVideos()) {
+      addVideoForm.reset();
+      renderAdminVideos();
+      renderVideoGallery();
+      alert('Video added to the Home page gallery!');
+    } else {
+      serahVideos.shift();
+    }
+  });
+}
+
+
+renderVideoGallery();
 show();
 </script>
 
@@ -3211,6 +3371,7 @@ show();
   function showSignedIn(){
     loginBox.style.display = 'none';
     adminPanel.style.display = 'block';
+    if(typeof renderAdminVideos === 'function') renderAdminVideos();
   }
 
   loginButton.addEventListener('click', function(){
