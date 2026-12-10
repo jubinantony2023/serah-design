@@ -3254,6 +3254,25 @@ try {
   serahVideos = [];
 }
 
+// Keep the original browser backup safe
+window.getSerahLocalVideos = function() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem('serahVideos') || '[]'
+    );
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+// Receive shared videos from Firebase
+window.receiveSerahVideosFromFirebase = function(videos) {
+  serahVideos = videos;
+  renderVideoGallery();
+  renderAdminVideos();
+};
+
 function saveSerahVideos() {
   try {
     localStorage.setItem('serahVideos', JSON.stringify(serahVideos));
@@ -3263,7 +3282,6 @@ function saveSerahVideos() {
     return false;
   }
 }
-
 function getYouTubeId(link) {
   try {
     const url = new URL(link);
@@ -3333,43 +3351,56 @@ function downloadSerahVideoBackup() {
   a.click();
   URL.revokeObjectURL(url);
 }
-    function deleteSerahVideo(index) {
+    async function deleteSerahVideo(index) {
   if (!Number.isInteger(index) || index < 0 || index >= serahVideos.length) return;
   if (!confirm('Delete this video from the gallery?')) return;
-  serahVideos.splice(index, 1);
-  if (saveSerahVideos()) {
-    renderAdminVideos();
-    renderVideoGallery();
+
+  const video = serahVideos[index];
+
+  if (!video.id) {
+    alert('Please refresh the page and try again.');
+    return;
+  }
+
+  try {
+    await window.serahFirebaseDeleteVideo(video.id);
+    alert('Video deleted successfully!');
+  } catch (error) {
+    console.error(error);
+    alert('Could not delete video. Please check Admin login.');
   }
 }
 
 const addVideoForm = document.getElementById('addVideoForm');
+
 if (addVideoForm) {
-  addVideoForm.addEventListener('submit', function(event) {
+  addVideoForm.addEventListener('submit', async function(event) {
     event.preventDefault();
+
     const title = document.getElementById('videoTitle').value.trim();
     const url = document.getElementById('videoUrl').value.trim();
+
     if (!title) {
       alert('Please enter a video title.');
       return;
     }
+
     if (!getYouTubeId(url)) {
-      alert('Please paste a valid YouTube video link. You can use a normal YouTube or youtu.be link.');
+      alert('Please paste a valid YouTube video link.');
       return;
     }
-    serahVideos.unshift({ title, url });
-    if (saveSerahVideos()) {
+
+    try {
+      await window.serahFirebaseAddVideo({ title, url });
+
       addVideoForm.reset();
-      renderAdminVideos();
-      renderVideoGallery();
-      alert('Video added to the Home page gallery!');
-    } else {
-      serahVideos.shift();
+      alert('Video added successfully!');
+    } catch (error) {
+      console.error(error);
+      alert('Could not add video. Please check Admin login.');
     }
   });
 }
-
-
 renderVideoGallery();
 show();
 </script>
@@ -3398,21 +3429,137 @@ show();
     if(typeof renderAdminVideos === 'function') renderAdminVideos();
   }
 
-  loginButton.addEventListener('click', function(){
-    const enteredPin = prompt('Enter Admin PIN');
+  loginButton.addEventListener('click', async function(){
+  const enteredPin = prompt('Enter Admin PIN');
 
-    if(enteredPin === OWNER_PIN && OWNER_PIN !== 'YOUR_PIN'){
-      showSignedIn();
-    } else {
-      status.textContent = 'Incorrect PIN. Please try again.';
-    }
-  });
+  if(enteredPin !== OWNER_PIN || OWNER_PIN === 'YOUR_PIN'){
+    status.textContent = 'Incorrect PIN. Please try again.';
+    return;
+  }
 
-  logoutButton.addEventListener('click', function(){
-    showSignedOut();
-  });
+  const password = prompt('Enter Firebase Admin Password');
+  if (!password) {
+    status.textContent = 'Firebase password is required.';
+    return;
+  }
 
+  try {
+    await window.serahFirebaseSignIn(password);
+    showSignedIn();
+    status.textContent = 'Admin login successful!';
+  } catch(error) {
+    console.error(error);
+    status.textContent = 'Firebase login failed. Please check your password.';
+    alert('Firebase login failed. Please check your password and try again.');
+  }
+});
+
+logoutButton.addEventListener('click', async function(){
+  try {
+    await window.serahFirebaseSignOut();
+  } catch(error) {
+    console.error(error);
+  }
   showSignedOut();
+});
+
+showSignedOut();
 })();
+</script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB8R1R1m7LuT83OL1QdBTub2rRiLcBnR3Y",
+  authDomain: "serah-design.firebaseapp.com",
+  projectId: "serah-design",
+  storageBucket: "serah-design.firebasestorage.app",
+  messagingSenderId: "104171874871",
+  appId: "1:104171874871:web:0cb207d7f91f5f31e32db2",
+  measurementId: "G-2DRCNSBFCY"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const videosRef = collection(db, "videos");
+
+onSnapshot(videosRef, snapshot => {
+  const videos = snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  if (window.receiveSerahVideosFromFirebase) {
+    window.receiveSerahVideosFromFirebase(videos);
+  }
+});
+
+window.serahFirebaseSignIn = async function(password) {
+  await signInWithEmailAndPassword(
+    auth,
+    "jubinantony2023@gmail.com",
+    password
+  );
+
+  const existing = await getDocs(videosRef);
+  const urls = new Set(
+    existing.docs.map(item => item.data().url)
+  );
+
+  const localVideos = window.getSerahLocalVideos
+    ? window.getSerahLocalVideos()
+    : [];
+
+  for (const video of localVideos) {
+    if (video.url && !urls.has(video.url)) {
+      await addDoc(videosRef, {
+        title: video.title,
+        url: video.url,
+        createdAt: serverTimestamp()
+      });
+      urls.add(video.url);
+    }
+  }
+
+  return true;
+};
+
+window.serahFirebaseAddVideo = async function(video) {
+  if (!auth.currentUser) throw new Error("Admin login required");
+
+  await addDoc(videosRef, {
+    title: video.title,
+    url: video.url,
+    createdAt: serverTimestamp()
+  });
+};
+
+window.serahFirebaseDeleteVideo = async function(id) {
+  if (!auth.currentUser) throw new Error("Admin login required");
+
+  await deleteDoc(doc(db, "videos", id));
+};
+
+window.serahFirebaseSignOut = async function() {
+  await signOut(auth);
+};
 </script>
 </body></html>
