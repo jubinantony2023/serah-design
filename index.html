@@ -3303,18 +3303,37 @@ function renderVideoGallery() {
 function renderAdminVideos() {
   const list = document.getElementById('adminVideoList');
   if (!list) return;
+
   if (!serahVideos.length) {
     list.innerHTML = '<p>No videos added yet.</p>';
     return;
   }
-  list.innerHTML = serahVideos.map((video, index) => `
+
+  list.innerHTML = `
+    <button type="button" onclick="downloadSerahVideoBackup()">
+      Download Video Backup
+    </button>
+    ` + serahVideos.map((video, index) => `
     <div class="video-admin-item">
-      <span><b>${safeText(video.title || 'Untitled video')}</b><br><small>YouTube video</small></span>
+      <span>
+        <b>${safeText(video.title || 'Untitled video')}</b><br>
+        <small>${safeText(video.url || 'No link found')}</small>
+      </span>
       <button type="button" onclick="deleteSerahVideo(${index})">Delete</button>
     </div>`).join('');
 }
 
-function deleteSerahVideo(index) {
+function downloadSerahVideoBackup() {
+  const backup = JSON.stringify(serahVideos, null, 2);
+  const blob = new Blob([backup], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'serah-video-backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+    function deleteSerahVideo(index) {
   if (!Number.isInteger(index) || index < 0 || index >= serahVideos.length) return;
   if (!confirm('Delete this video from the gallery?')) return;
   serahVideos.splice(index, 1);
